@@ -46,6 +46,9 @@ export function getApiErrorMessage(err: unknown, fallback = 'Đã xảy ra lỗi
   if (axios.isAxiosError<ApiErrorResponse>(err)) {
     const apiErr = err.response?.data?.error;
     if (apiErr) {
+      if (err.response?.status === 429 && apiErr.message) {
+        return apiErr.message;
+      }
       if (apiErr.details && apiErr.details.length > 0) {
         return apiErr.details.map((d) => (d.field ? `${d.field}: ${d.message}` : d.message)).join('; ');
       }

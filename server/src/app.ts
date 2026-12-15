@@ -12,6 +12,9 @@ import { boDinhTuyenHoaDonChuNha } from './modules/invoices/invoice.route';
 import { boDinhTuyenChiSo } from './modules/meter-readings/meter.route';
 import { tenantInvoiceRouter } from './modules/invoices/tenantInvoice.route';
 import { paymentRouter, invoicePaymentRouter } from './modules/payments/payment.route';
+import { ownerPropertyRouter } from './modules/properties/property.route';
+import { ownerRoomRouter, publicRoomRouter } from './modules/rooms/room.route';
+import { contactRequestRouter } from './modules/contact-requests/contactRequest.route';
 
 const app = express();
 
@@ -50,6 +53,10 @@ app.use('/api/v1/tenant/contracts', tenantContractRouter);
 // Gắn API ghi chỉ số và hóa đơn trước middleware xử lý đường dẫn không tồn tại.
 app.use('/api/v1/meter-readings', boDinhTuyenChiSo);
 app.use('/api/v1/invoices', boDinhTuyenHoaDonChuNha);
+app.use('/api/v1/properties', ownerPropertyRouter);
+app.use('/api/v1/rooms', ownerRoomRouter);
+app.use('/api/v1/public/rooms', publicRoomRouter);
+app.use('/api/v1/contact-requests', contactRequestRouter);
 
 // Tenant Portal & Payment routes (Thành viên 5)
 app.use('/api/v1/tenant/invoices', tenantInvoiceRouter);
