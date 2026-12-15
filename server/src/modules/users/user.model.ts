@@ -5,6 +5,7 @@ export type { UserRole };
 
 export interface IUser extends Document {
   _id: mongoose.Types.ObjectId;
+  createdByOwnerId?: mongoose.Types.ObjectId;
   fullName: string;
   email: string;
   phone: string;
@@ -23,6 +24,12 @@ function stripPasswordHash(_doc: unknown, ret: Record<string, unknown>) {
 
 const userSchema = new Schema<IUser>(
   {
+    createdByOwnerId: {
+      type: Schema.Types.ObjectId,
+      ref: 'User',
+      immutable: true,
+      index: true,
+    },
     fullName: {
       type: String,
       required: true,
@@ -66,7 +73,7 @@ const userSchema = new Schema<IUser>(
     collection: 'users',
     toJSON: { transform: stripPasswordHash },
     toObject: { transform: stripPasswordHash },
-  }
+  },
 );
 
 userSchema.index({ email: 1 }, { unique: true });

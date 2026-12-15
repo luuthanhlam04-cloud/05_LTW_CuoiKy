@@ -1,3 +1,5 @@
+import { authRouter } from "./modules/auth/auth.route";
+import { tenantRouter } from "./modules/users/user.route";
 import express, { Request, Response } from 'express';
 import cors from 'cors';
 import helmet from 'helmet';
@@ -46,6 +48,8 @@ app.get('/api/v1/health', (_req: Request, res: Response) => {
   });
 });
 
+app.use("/api/v1/auth",authRouter);
+app.use("/api/v1/users/tenants",tenantRouter);
 // Module routes (Tech Lead — Contract Management)
 app.use('/api/v1/contracts', ownerContractRouter);
 app.use('/api/v1/tenant/contracts', tenantContractRouter);

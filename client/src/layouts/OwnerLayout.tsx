@@ -1,4 +1,6 @@
 import {
+  Users,
+  UserRound,
   Building2,
   CreditCard,
   DoorOpen,
@@ -16,6 +18,8 @@ import { Sidebar, type SidebarNavItem } from '../components/layout/Sidebar';
 import { ROUTES } from '../constants/routes';
 
 const OWNER_NAV_ITEMS: SidebarNavItem[] = [
+  { label: "Người thuê", to: ROUTES.OWNER_TENANTS, icon: <Users className="h-4 w-4" /> },
+  { label: "Hồ sơ cá nhân", to: ROUTES.PROFILE, icon: <UserRound className="h-4 w-4" /> },
   {
     label: 'Tổng quan',
     to: ROUTES.OWNER_DASHBOARD,

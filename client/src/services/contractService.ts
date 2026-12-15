@@ -92,10 +92,13 @@ export const contractService = {
    * phục vụ form tạo hợp đồng.
    */
   async getTenants(): Promise<TenantSummary[]> {
-    const response = await apiClient.get<ApiSuccessResponse<TenantSummary[]>>(
-      '/users/tenants',
-      { params: { page: 1, limit: 100 } }
-    );
-    return response.data.data;
+    const tenants: TenantSummary[] = [];
+    for (let page = 1; ; page++) {
+      const { data } = await apiClient.get<ApiSuccessResponse<TenantSummary[]>>(
+        '/users/tenants', { params: { page, limit: 100, isActive: true } }
+      );
+      tenants.push(...data.data);
+      if (!data.meta || page >= data.meta.totalPages) return tenants;
+    }
   },
 };

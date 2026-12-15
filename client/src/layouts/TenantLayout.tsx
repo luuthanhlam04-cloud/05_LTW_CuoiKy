@@ -1,4 +1,5 @@
 import {
+  UserRound,
   FileSignature,
   LayoutDashboard,
   Receipt,
@@ -11,6 +12,7 @@ import { Sidebar, type SidebarNavItem } from '../components/layout/Sidebar';
 import { ROUTES } from '../constants/routes';
 
 const TENANT_NAV_ITEMS: SidebarNavItem[] = [
+  { label: "Hồ sơ cá nhân", to: ROUTES.PROFILE, icon: <UserRound className="h-4 w-4" /> },
   {
     label: 'Tổng quan',
     to: ROUTES.TENANT_DASHBOARD,

@@ -153,7 +153,7 @@ export async function createContract(ownerId: string, input: CreateContractInput
           .select('_id')
           .session(session),
         UserModel.findById(input.tenantId)
-          .select('_id role isActive')
+          .select('_id role isActive createdByOwnerId')
           .session(session),
       ]);
 
@@ -183,6 +183,18 @@ export async function createContract(ownerId: string, input: CreateContractInput
           ERROR_CODES.USER_INACTIVE,
           'Cannot create contract for a deactivated tenant account'
         );
+      }
+
+      // Match the tenant directory and serialize contract creation with deactivation.
+      if (String(txTenant.createdByOwnerId) !== ownerId &&
+          !(await ContractModel.exists({ tenantId: txTenant._id, ownerId }).session(session))) {
+        throw new AppError(404, ERROR_CODES.USER_NOT_FOUND, 'Tenant account not found');
+      }
+      const lock = await UserModel.updateOne(
+        { _id: txTenant._id, isActive: true }, { $inc: { __v: 1 } }, { session }
+      );
+      if (!lock.matchedCount) {
+        throw new AppError(409, ERROR_CODES.USER_INACTIVE, 'Tenant is inactive');
       }
 
       const [createdContract] = await ContractModel.create(
