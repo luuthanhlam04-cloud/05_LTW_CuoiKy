@@ -18,8 +18,6 @@ import { Sidebar, type SidebarNavItem } from '../components/layout/Sidebar';
 import { ROUTES } from '../constants/routes';
 
 const OWNER_NAV_ITEMS: SidebarNavItem[] = [
-  { label: "Người thuê", to: ROUTES.OWNER_TENANTS, icon: <Users className="h-4 w-4" /> },
-  { label: "Hồ sơ cá nhân", to: ROUTES.PROFILE, icon: <UserRound className="h-4 w-4" /> },
   {
     label: 'Tổng quan',
     to: ROUTES.OWNER_DASHBOARD,
@@ -36,6 +34,7 @@ const OWNER_NAV_ITEMS: SidebarNavItem[] = [
     to: ROUTES.OWNER_ROOMS,
     icon: <DoorOpen className="h-4 w-4" />,
   },
+  { label: 'Người thuê', to: ROUTES.OWNER_TENANTS, icon: <Users className="h-4 w-4" /> },
   {
     label: 'Hợp đồng',
     to: ROUTES.OWNER_CONTRACTS,
@@ -66,6 +65,7 @@ const OWNER_NAV_ITEMS: SidebarNavItem[] = [
     to: ROUTES.OWNER_CONTACTS,
     icon: <MessageSquare className="h-4 w-4" />,
   },
+  { label: 'Hồ sơ cá nhân', to: ROUTES.PROFILE, icon: <UserRound className="h-4 w-4" /> },
 ];
 
 export function OwnerLayout() {

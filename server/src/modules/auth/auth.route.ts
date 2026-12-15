@@ -56,9 +56,12 @@ authRouter.patch(
   validate({ body: edit }),
   async (req, res) => {
     const { fullName, phone } = req.validated!.body as z.infer<typeof edit>;
+    const updates: Record<string, string> = {};
+    if (fullName !== undefined) updates.fullName = fullName;
+    if (phone !== undefined) updates.phone = phone;
     const user = await UserModel.findOneAndUpdate(
       { _id: req.user!.sub, isActive: true },
-      { $set: { fullName, phone } },
+      { $set: updates },
       { returnDocument: 'after', runValidators: true },
     );
     if (!user) throw missing();
