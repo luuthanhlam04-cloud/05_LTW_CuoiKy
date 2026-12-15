@@ -1,0 +1,33 @@
+import { z } from 'zod';
+import { DEFAULT_LIMIT, DEFAULT_PAGE, MAX_LIMIT } from '../../utils/apiResponse';
+import { objectIdSchema } from '../../utils/objectId';
+
+export const createContactRequestSchema = z.object({
+  roomId: objectIdSchema,
+  guestName: z.string().trim().min(1).max(120),
+  phone: z.string()
+    .trim()
+    .min(7)
+    .max(30)
+    .regex(/^[+\d\s().-]+$/)
+    .refine((value) => value.replace(/\D/g, '').length >= 7, 'Phone number must contain at least 7 digits'),
+  email: z.union([z.string().trim().email().max(254), z.literal('')]).optional(),
+  message: z.string().trim().max(2000).optional(),
+}).strict();
+
+export const contactRequestListQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(DEFAULT_PAGE),
+  limit: z.coerce.number().int().min(1).max(MAX_LIMIT).default(DEFAULT_LIMIT),
+  status: z.enum(['NEW', 'CONTACTED', 'CLOSED']).optional(),
+});
+
+export const contactRequestStatusSchema = z.object({
+  status: z.enum(['NEW', 'CONTACTED', 'CLOSED']),
+}).strict();
+
+export const contactRequestIdParamSchema = z.object({
+  id: objectIdSchema,
+}).strict();
+
+export type CreateContactRequestInput = z.infer<typeof createContactRequestSchema>;
+export type ContactRequestListQuery = z.infer<typeof contactRequestListQuerySchema>;

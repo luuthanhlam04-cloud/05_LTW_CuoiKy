@@ -9,7 +9,7 @@ export const ERROR_MESSAGES: Record<string, string> = {
   PROPERTY_NOT_FOUND: 'Không tìm thấy nhà trọ.',
   PROPERTY_FORBIDDEN: 'Bạn không sở hữu nhà trọ này.',
   ROOM_NOT_FOUND: 'Không tìm thấy phòng.',
-  ROOM_NOT_AVAILABLE: 'Phòng hiện không trống để lập hợp đồng.',
+  ROOM_NOT_AVAILABLE: 'Phòng hiện không còn trống hoặc không thể nhận yêu cầu.',
   ROOM_ALREADY_OCCUPIED: 'Phòng đang có người thuê (OCCUPIED).',
   ROOM_DUPLICATE_NAME: 'Tên phòng đã tồn tại trong cùng nhà trọ.',
   CONTRACT_NOT_FOUND: 'Không tìm thấy hợp đồng.',

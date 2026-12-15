@@ -43,21 +43,25 @@ const roomSchema = new Schema<IRoom>(
       type: Number,
       required: true,
       min: 0,
+      validate: { validator: Number.isInteger, message: 'Rent price must be an integer VND amount' },
     },
     electricityUnitPrice: {
       type: Number,
       required: true,
       min: 0,
+      validate: { validator: Number.isInteger, message: 'Electricity unit price must be an integer VND amount' },
     },
     waterUnitPrice: {
       type: Number,
       required: true,
       min: 0,
+      validate: { validator: Number.isInteger, message: 'Water unit price must be an integer VND amount' },
     },
     serviceFee: {
       type: Number,
       required: true,
       min: 0,
+      validate: { validator: Number.isInteger, message: 'Service fee must be an integer VND amount' },
     },
     description: {
       type: String,
