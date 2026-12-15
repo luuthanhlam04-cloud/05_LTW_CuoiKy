@@ -8,6 +8,10 @@ export const ROUTES = {
   PUBLIC_ROOM_DETAIL: '/rooms/:id',
   LOGIN: '/login',
   CHANGE_PASSWORD: '/change-password',
+  PROFILE: '/profile',
+  OWNER_TENANTS: '/owner/tenants',
+  OWNER_TENANT_NEW: '/owner/tenants/new',
+  OWNER_TENANT_DETAIL: '/owner/tenants/:id',
   FORBIDDEN: '/403',
   NOT_FOUND: '/404',
 

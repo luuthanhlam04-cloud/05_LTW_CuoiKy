@@ -1,3 +1,5 @@
+import { ProfilePage,ChangePasswordPage,CreateTenantPage } from "../pages/auth/AccountPages";
+import { TenantListPage,TenantDetailPage } from "../pages/owner/TenantPages";
 import { lazy, Suspense, useLayoutEffect } from 'react';
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { Loading } from '../components/common/Loading';
@@ -154,23 +156,17 @@ export function AppRouter() {
 
             {/* Route đổi mật khẩu bắt buộc cho Tenant lần đầu (Handbook §15.1) */}
             <Route element={<ProtectedRoute />}>
-              <Route
-                path={ROUTES.CHANGE_PASSWORD}
-                element={
-                  <ModulePlaceholderPage
-                    title="Đổi mật khẩu tài khoản"
-                    moduleOwner="Thành viên 2 — Authentication & User Management"
-                    handbookSection="§15.1 & §15.4"
-                    description="Tenant bắt buộc đổi mật khẩu tạm ở lần đăng nhập đầu tiên."
-                  />
-                }
-              />
+              <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
+              <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePasswordPage />} />
             </Route>
           </Route>
 
           {/* 18.2 Owner Routes */}
           <Route element={<ProtectedRoute allowedRoles={['OWNER']} />}>
             <Route element={<OwnerLayout />}>
+              <Route path={ROUTES.OWNER_TENANTS} element={<TenantListPage />} />
+              <Route path={ROUTES.OWNER_TENANT_NEW} element={<CreateTenantPage />} />
+              <Route path={ROUTES.OWNER_TENANT_DETAIL} element={<TenantDetailPage />} />
               <Route
                 path={ROUTES.OWNER_DASHBOARD}
                 element={

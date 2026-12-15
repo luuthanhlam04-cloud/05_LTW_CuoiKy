@@ -44,6 +44,7 @@ describe('Contract Service Business Rules (Handbook §8.3, §23, §24, §34, §5
 
   beforeEach(() => {
     vi.restoreAllMocks();
+    vi.spyOn(UserModel, 'updateOne').mockResolvedValue({ matchedCount: 1 } as never);
     mockSession.withTransaction = vi.fn(async (cb: () => Promise<void>) => cb());
     mockSession.endSession = vi.fn(async () => undefined);
     vi.spyOn(mongoose, 'startSession').mockResolvedValue(
@@ -87,6 +88,7 @@ describe('Contract Service Business Rules (Handbook §8.3, §23, §24, §34, §5
         fullName: 'Lê Minh',
         email: 'tenant@example.com',
         phone: '0902000001',
+        createdByOwnerId: OWNER_ID,
         role: 'TENANT',
         isActive: true,
       }) as never
@@ -379,6 +381,7 @@ describe('Contract Service Business Rules (Handbook §8.3, §23, §24, §34, §5
     vi.spyOn(UserModel, 'findById').mockReturnValue(
       mockChain({
         _id: new mongoose.Types.ObjectId(TENANT_ID),
+        createdByOwnerId: OWNER_ID,
         role: 'TENANT',
         isActive: true,
       }) as never
