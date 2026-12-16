@@ -32,9 +32,22 @@ const NotFoundPage = lazy(() =>
 const LoginPage = lazy(() =>
   import('../pages/auth/LoginPage').then((m) => ({ default: m.LoginPage }))
 );
-const ModulePlaceholderPage = lazy(() =>
-  import('../pages/common/ModulePlaceholderPage').then((m) => ({
-    default: m.ModulePlaceholderPage,
+const DashboardPage = lazy(() =>
+  import('../pages/owner/DashboardPage').then((m) => ({ default: m.DashboardPage }))
+);
+const MaintenanceManagementPage = lazy(() =>
+  import('../pages/owner/MaintenanceManagementPage').then((m) => ({
+    default: m.MaintenanceManagementPage,
+  }))
+);
+const TenantMaintenancePage = lazy(() =>
+  import('../pages/tenant/TenantMaintenancePage').then((m) => ({
+    default: m.TenantMaintenancePage,
+  }))
+);
+const MaintenanceCreatePage = lazy(() =>
+  import('../pages/tenant/MaintenanceCreatePage').then((m) => ({
+    default: m.MaintenanceCreatePage,
   }))
 );
 
@@ -169,14 +182,7 @@ export function AppRouter() {
               <Route path={ROUTES.OWNER_TENANT_DETAIL} element={<TenantDetailPage />} />
               <Route
                 path={ROUTES.OWNER_DASHBOARD}
-                element={
-                  <ModulePlaceholderPage
-                    title="Tổng quan quản lý (Owner Dashboard)"
-                    moduleOwner="Thành viên 6 — Maintenance & Dashboard"
-                    handbookSection="§15.11 & §35"
-                    description="Thống kê phòng trống/đang thuê, doanh thu thực thu theo tháng và hóa đơn quá hạn."
-                  />
-                }
+                element={<DashboardPage />}
               />
 
               {/* Property & Room (Thành viên 3) */}
@@ -238,14 +244,7 @@ export function AppRouter() {
               {/* Maintenance & Contacts (Thành viên 6 / 3) */}
               <Route
                 path={ROUTES.OWNER_MAINTENANCE}
-                element={
-                  <ModulePlaceholderPage
-                    title="Quản lý yêu cầu bảo trì"
-                    moduleOwner="Thành viên 6 — Maintenance & Dashboard"
-                    handbookSection="§15.9 & §29"
-                    description="Tiếp nhận và cập nhật trạng thái xử lý yêu cầu sửa chữa."
-                  />
-                }
+                element={<MaintenanceManagementPage />}
               />
               <Route
                 path={ROUTES.OWNER_CONTACTS}
@@ -275,25 +274,11 @@ export function AppRouter() {
               />
               <Route
                 path={ROUTES.TENANT_MAINTENANCE}
-                element={
-                  <ModulePlaceholderPage
-                    title="Yêu cầu bảo trì của tôi"
-                    moduleOwner="Thành viên 6 — Maintenance & Dashboard"
-                    handbookSection="§15.9 & §29"
-                    description="Theo dõi các yêu cầu sửa chữa đã gửi."
-                  />
-                }
+                element={<TenantMaintenancePage />}
               />
               <Route
                 path={ROUTES.TENANT_MAINTENANCE_NEW}
-                element={
-                  <ModulePlaceholderPage
-                    title="Gửi yêu cầu bảo trì"
-                    moduleOwner="Thành viên 6 — Maintenance & Dashboard"
-                    handbookSection="§15.9 & §29"
-                    description="Gửi yêu cầu sửa chữa kèm ảnh minh họa cho phòng đang thuê."
-                  />
-                }
+                element={<MaintenanceCreatePage />}
               />
             </Route>
           </Route>

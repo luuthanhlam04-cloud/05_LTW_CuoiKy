@@ -6,6 +6,7 @@ import { AppError } from './AppError';
 import { ERROR_CODES } from './errorCodes';
 import { PropertyModel } from '../modules/properties/property.model';
 import { RoomModel } from '../modules/rooms/room.model';
+import { MaintenanceRequestModel } from '../modules/maintenance/maintenance.model';
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
 const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
@@ -47,8 +48,8 @@ function requireCloudinaryConfiguration() {
 
 export async function uploadImages(
   files: Array<{ buffer: Buffer; mimetype: string }>,
-  folder: 'properties' | 'rooms',
-  ownerId: string
+  folder: 'properties' | 'rooms' | 'maintenance',
+  userId: string
 ) {
   if (files.length === 0 || files.length > 5) {
     throw new AppError(400, ERROR_CODES.UPLOAD_INVALID_TYPE, 'Provide between 1 and 5 images');
@@ -59,12 +60,12 @@ export async function uploadImages(
   const uploaded: Array<{ url: string; publicId: string }> = [];
   try {
     for (const file of files) {
-      uploaded.push(await uploadImageBuffer(file.buffer, folder, ownerId));
+      uploaded.push(await uploadImageBuffer(file.buffer, folder, userId));
     }
     return uploaded;
   } catch (error) {
     try {
-      await cleanupImageAssets(uploaded.map(({ publicId }) => publicId), folder, ownerId);
+      await cleanupImageAssets(uploaded.map(({ publicId }) => publicId), folder, userId);
     } catch (cleanupError) {
       console.error('[CloudinaryCleanupError]', cleanupError);
     }
@@ -74,10 +75,10 @@ export async function uploadImages(
 
 export async function cleanupImageAssets(
   publicIds: string[],
-  folder: 'properties' | 'rooms',
-  ownerId: string
+  folder: 'properties' | 'rooms' | 'maintenance',
+  userId: string
 ) {
-  const expectedPrefix = `boarding-house/${folder}/${ownerId}/`;
+  const expectedPrefix = `boarding-house/${folder}/${userId}/`;
   if (publicIds.length > 5 || publicIds.some((publicId) => {
     const assetName = publicId.startsWith(expectedPrefix)
       ? publicId.slice(expectedPrefix.length)
@@ -93,7 +94,9 @@ export async function cleanupImageAssets(
       const imagePattern = new RegExp(`${publicId.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\.[^/]+$`);
       const referenced = folder === 'properties'
         ? await PropertyModel.exists({ images: { $regex: imagePattern } })
-        : await RoomModel.exists({ images: { $regex: imagePattern } });
+        : folder === 'rooms'
+          ? await RoomModel.exists({ images: { $regex: imagePattern } })
+          : await MaintenanceRequestModel.exists({ images: { $regex: imagePattern } });
       if (referenced) {
         throw new AppError(400, ERROR_CODES.VALIDATION_ERROR, 'Cannot remove an image that is in use');
       }
@@ -102,10 +105,14 @@ export async function cleanupImageAssets(
   );
 }
 
-function uploadImageBuffer(buffer: Buffer, folder: 'properties' | 'rooms', ownerId: string) {
+function uploadImageBuffer(
+  buffer: Buffer,
+  folder: 'properties' | 'rooms' | 'maintenance',
+  userId: string
+) {
   return new Promise<{ url: string; publicId: string }>((resolve, reject) => {
     const stream = cloudinary.uploader.upload_stream(
-      { folder: `boarding-house/${folder}/${ownerId}`, resource_type: 'image' },
+      { folder: `boarding-house/${folder}/${userId}`, resource_type: 'image' },
       (error: Error | undefined, result: { secure_url: string; public_id: string } | undefined) => {
         if (error || !result) {
           reject(error ?? new AppError(500, ERROR_CODES.INTERNAL_ERROR, 'Image upload failed'));
