@@ -17,6 +17,8 @@ import { paymentRouter, invoicePaymentRouter } from './modules/payments/payment.
 import { ownerPropertyRouter } from './modules/properties/property.route';
 import { ownerRoomRouter, publicRoomRouter } from './modules/rooms/room.route';
 import { contactRequestRouter } from './modules/contact-requests/contactRequest.route';
+import { maintenanceRouter, tenantMaintenanceRouter } from './modules/maintenance/maintenance.route';
+import { dashboardRouter } from './modules/dashboard/dashboard.route';
 
 const app = express();
 
@@ -61,6 +63,9 @@ app.use('/api/v1/properties', ownerPropertyRouter);
 app.use('/api/v1/rooms', ownerRoomRouter);
 app.use('/api/v1/public/rooms', publicRoomRouter);
 app.use('/api/v1/contact-requests', contactRequestRouter);
+app.use('/api/v1/maintenance-requests', maintenanceRouter);
+app.use('/api/v1/tenant/maintenance-requests', tenantMaintenanceRouter);
+app.use('/api/v1/dashboard', dashboardRouter);
 
 // Tenant Portal & Payment routes (Thành viên 5)
 app.use('/api/v1/tenant/invoices', tenantInvoiceRouter);

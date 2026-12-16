@@ -4,7 +4,7 @@ Hệ thống quản lý nhà trọ — Đồ án môn Lập trình Web (Baseline
 
 ## 1. Công nghệ sử dụng
 
-- **Frontend:** React + Vite + TypeScript, React Router, Tailwind CSS, Axios, Context API + Redux Toolkit, React Hook Form + Zod, Lucide React
+- **Frontend:** React + Vite + TypeScript, React Router, Tailwind CSS, Axios, Context API + Redux Toolkit, React Hook Form + Zod, Lucide React, Recharts
 - **Backend:** Node.js + Express + TypeScript, Mongoose, Zod, JWT, bcrypt, Multer + `file-type`, Helmet, CORS, `express-rate-limit`
 - **Database:** MongoDB Atlas (MongoDB replica set hỗ trợ Transaction)
 - **Image Storage:** Cloudinary
@@ -24,9 +24,9 @@ BAI_TAP_LON_LTW/
 │       ├── contexts/        # AuthContext, ThemeContext
 │       ├── hooks/           # useAuth, useDebounce, usePagination, useModal
 │       ├── layouts/         # PublicLayout, OwnerLayout, TenantLayout (<Outlet />)
-│       ├── pages/           # auth, public, owner (contracts hoàn chỉnh), tenant
+│       ├── pages/           # auth, public, owner, tenant (bao gồm Maintenance & Dashboard)
 │       ├── routes/          # AppRouter, ProtectedRoute
-│       ├── services/        # apiClient, propertyService, roomService, publicRoomService, contactRequestService, contractService
+│       ├── services/        # apiClient, property/room/contract, maintenance and dashboard services
 │       ├── store/           # Redux Toolkit store & slices/contractSlice
 │       ├── types/
 │       └── utils/           # VND & Asia/Ho_Chi_Minh formatters
@@ -41,6 +41,8 @@ BAI_TAP_LON_LTW/
 │       │   ├── properties/  # Property CRUD, upload and ownership checks (§11.2)
 │       │   ├── rooms/       # Room CRUD, public listing and upload (§11.3)
 │       │   ├── contact-requests/ # Guest contact requests and owner-scoped listing (§8.8)
+│       │   ├── maintenance/ # Tenant requests, Owner processing and image upload (§8.7)
+│       │   ├── dashboard/   # Owner-scoped room, payment and overdue summaries (§15.11)
 │       │   ├── meter-readings/ # MeterReading model (§11.5)
 │       │   └── contracts/   # Contract Management FULL (model, validation, service, controller, route, tests)
 │       ├── types/
