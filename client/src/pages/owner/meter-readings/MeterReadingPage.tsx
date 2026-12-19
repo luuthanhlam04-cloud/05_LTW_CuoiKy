@@ -10,7 +10,9 @@ import { Select, type SelectOption } from '../../../components/ui/Select';
 import { meterService } from '../../../services/invoiceService';
 import type { DongGhiChiSo, KetQuaDongGhiChiSo, ThongKeHangLoat } from '../../../types/billing';
 import { getApiErrorMessage } from '../../../utils/format';
-import { layKyHienTai, layPhongCoHopDong, luocDoDongNhap, luocDoKyGhi, type DuLieuDongNhap } from './meterReadingForm';
+import {
+  layKyHienTai, layMocChiSo, layPhongCoHopDong, luocDoDongNhap, luocDoKyGhi, type DuLieuDongNhap, type MocChiSo,
+} from './meterReadingForm';
 
 interface DongNhapChiSo extends DuLieuDongNhap {
   maDong: number;
@@ -23,9 +25,12 @@ type TrangThaiTaiPhong =
   | { trangThai: 'daTai'; cacPhong: SelectOption[] }
   | { trangThai: 'loi'; thongBao: string };
 
+type KetQuaTaiMoc = { ky: string } & ({ cacMoc: Map<string, MocChiSo> } | { thongBao: string });
+
 const oNhap = 'block min-w-0 space-y-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200';
 const thongBaoPhang = 'rounded-none! border-x-0! border-b-0! bg-transparent! px-0!';
 const khungTrongPhang = 'border-y border-stone-200 dark:border-zinc-800 [&>div]:rounded-none [&>div]:border-0 [&>div]:bg-transparent';
+const dinhDangChiSo = new Intl.NumberFormat('vi-VN', { maximumFractionDigits: 20 });
 
 // Mã dòng độc lập với mã phòng để kết quả vẫn đúng khi đổi hoặc xóa dòng.
 function taoDongNhap(maDong: number): DongNhapChiSo {
@@ -37,6 +42,7 @@ export function MeterReadingPage() {
   const [kyGhi, datKyGhi] = useState(layKyHienTai);
   const [cacDong, datCacDong] = useState(() => [taoDongNhap(1)]);
   const [taiPhong, datTaiPhong] = useState<TrangThaiTaiPhong>({ trangThai: 'dangTai' });
+  const [ketQuaTaiMoc, datKetQuaTaiMoc] = useState<KetQuaTaiMoc>();
   const [lanTai, datLanTai] = useState(0);
   const [dangGhi, datDangGhi] = useState(false);
   const [loiKy, datLoiKy] = useState<string>();
@@ -55,11 +61,31 @@ export function MeterReadingPage() {
     return () => { dangMoTrang = false; };
   }, [lanTai]);
 
+  useEffect(() => {
+    if (!luocDoKyGhi.safeParse(kyGhi).success) return;
+
+    const boHuy = new AbortController();
+    void layMocChiSo(kyGhi, boHuy.signal).then(
+      (cacMoc) => { if (!boHuy.signal.aborted) datKetQuaTaiMoc({ ky: kyGhi, cacMoc }); },
+      (loi) => {
+        if (!boHuy.signal.aborted) {
+          datKetQuaTaiMoc({ ky: kyGhi, thongBao: getApiErrorMessage(loi, 'Không tải được chỉ số cũ') });
+        }
+      },
+    );
+    return () => boHuy.abort();
+  }, [kyGhi]);
+
   const coDongCanGhi = cacDong.some((dong) => !dong.ketQua?.success);
+  const ketQuaKyGhi = ketQuaTaiMoc?.ky === kyGhi ? ketQuaTaiMoc : undefined;
+  const dangTaiMoc = !ketQuaKyGhi && luocDoKyGhi.safeParse(kyGhi).success;
+  const cacMoc = ketQuaKyGhi && 'cacMoc' in ketQuaKyGhi ? ketQuaKyGhi.cacMoc : undefined;
 
   // Giữ bản nháp chưa lưu khi đổi kỳ và bỏ chỉ số đã lưu của kỳ cũ.
   function doiKy(kyMoi: string) {
+    if (kyMoi === kyGhi) return;
     datKyGhi(kyMoi);
+    datKetQuaTaiMoc(undefined);
     datLoiKy(undefined);
     datLoiGui(undefined);
     datThongKe(undefined);
@@ -174,6 +200,13 @@ export function MeterReadingPage() {
               </Button>
             </div>
 
+            {dangTaiMoc && <p role="status" className="text-sm text-zinc-600 dark:text-zinc-300">Đang tải chỉ số cũ…</p>}
+            {ketQuaKyGhi && 'thongBao' in ketQuaKyGhi && (
+              <Alert variant="warning" title="Không tải được chỉ số cũ" className={thongBaoPhang}>
+                {ketQuaKyGhi.thongBao}
+              </Alert>
+            )}
+
             {cacDong.length === 0 && (
               <div className={khungTrongPhang}>
                 <EmptyState title="Chưa có dòng nhập chỉ số" description="Chọn Thêm phòng để bắt đầu." />
@@ -185,21 +218,34 @@ export function MeterReadingPage() {
                   const daLuu = dong.ketQua?.success === true;
                   const thongBaoDong = dong.loiNhap ?? (dong.ketQua?.success === false ? dong.ketQua.error.message : undefined);
                   const loiCoDinhDanh = `loi-dong-chi-so-${dong.maDong}`;
+                  const moc = cacMoc?.get(dong.roomId);
+                  const chiSoCu = moc && 'electricityPrevious' in moc ? moc : undefined;
+                  const thieuMoc = dong.roomId && cacMoc && !chiSoCu
+                    ? (moc && 'missingReason' in moc ? moc.missingReason : 'Phòng chưa có hợp đồng phù hợp với kỳ này')
+                    : undefined;
                   return (
                     <li key={dong.maDong} className="space-y-3 py-4">
-                      <div className="grid grid-cols-2 items-start gap-3 sm:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)_auto]">
-                        <label className={`${oNhap} col-span-2 sm:col-span-1`}>
+                      <div className="grid grid-cols-2 items-start gap-3 lg:grid-cols-[minmax(0,1.4fr)_repeat(4,minmax(0,1fr))_auto]">
+                        <label className={`${oNhap} col-span-2 lg:col-span-1`}>
                           <span>Phòng</span>
                           <Select placeholder="Chọn phòng" aria-label={`Phòng, dòng ${viTri + 1}`} value={dong.roomId}
                             disabled={dangGhi || daLuu} aria-describedby={thongBaoDong ? loiCoDinhDanh : undefined}
                             options={taiPhong.cacPhong} onChange={(suKien) => suaDong(dong.maDong, 'roomId', suKien.target.value)} />
                         </label>
+                        <div className={oNhap}>
+                          <span>Điện cũ <span className="font-normal text-zinc-500">(kWh)</span></span>
+                          <p className="break-words py-2 tabular-nums">{chiSoCu ? dinhDangChiSo.format(chiSoCu.electricityPrevious) : '—'}</p>
+                        </div>
                         <label className={oNhap}>
                           <span>Điện mới <span className="font-normal text-zinc-500">(kWh)</span></span>
                           <Input type="number" min="0" step="any" inputMode="decimal" aria-label={`Điện mới, dòng ${viTri + 1}`}
                             value={dong.electricityCurrent} disabled={dangGhi || daLuu} aria-describedby={thongBaoDong ? loiCoDinhDanh : undefined}
                             onChange={(suKien) => suaDong(dong.maDong, 'electricityCurrent', suKien.target.value)} />
                         </label>
+                        <div className={oNhap}>
+                          <span>Nước cũ <span className="font-normal text-zinc-500">(m³)</span></span>
+                          <p className="break-words py-2 tabular-nums">{chiSoCu ? dinhDangChiSo.format(chiSoCu.waterPrevious) : '—'}</p>
+                        </div>
                         <label className={oNhap}>
                           <span>Nước mới <span className="font-normal text-zinc-500">(m³)</span></span>
                           <Input type="number" min="0" step="any" inputMode="decimal" aria-label={`Nước mới, dòng ${viTri + 1}`}
@@ -207,7 +253,7 @@ export function MeterReadingPage() {
                             onChange={(suKien) => suaDong(dong.maDong, 'waterCurrent', suKien.target.value)} />
                         </label>
                         {!daLuu && (
-                          <Button variant="ghost" size="sm" className="col-span-2 justify-self-end sm:col-span-1 sm:mt-7"
+                          <Button variant="ghost" size="sm" className="col-span-2 justify-self-end lg:col-span-1 lg:mt-7"
                             aria-label={`Xóa dòng ${viTri + 1}`} disabled={dangGhi}
                             leftIcon={<Trash2 className="size-4" aria-hidden="true" />}
                             onClick={() => datCacDong((danhSach) => danhSach.filter((muc) => muc.maDong !== dong.maDong))}>
@@ -215,6 +261,9 @@ export function MeterReadingPage() {
                           </Button>
                         )}
                       </div>
+                      {thieuMoc && thieuMoc !== thongBaoDong && (
+                        <p className="text-sm text-amber-800 dark:text-amber-300">{thieuMoc}</p>
+                      )}
                       {daLuu && <p className="text-sm font-medium text-emerald-700 dark:text-emerald-300">Đã lưu chỉ số</p>}
                       {thongBaoDong && <p id={loiCoDinhDanh} className="text-sm text-rose-700 dark:text-rose-300">{thongBaoDong}</p>}
                     </li>

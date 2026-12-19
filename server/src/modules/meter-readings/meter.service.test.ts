@@ -96,4 +96,17 @@ describe('Ghi chỉ số theo hợp đồng', () => {
     });
     expect(MeterReadingModel.create).not.toHaveBeenCalled();
   });
+
+  it('từ chối ghi tháng đầu khi thiếu BASELINE của hợp đồng', async () => {
+    vi.mocked(MeterReadingModel.findOne).mockReturnValue(truyVan(null) as never);
+    await expect(ghiChiSoMotPhong(maChuNha, { ...duLieu, period: '2026-01' }, ngayGhi)).rejects.toMatchObject({
+      status: 409,
+      code: ERROR_CODES.METER_PERIOD_MISSING,
+      message: 'Hợp đồng chưa có chỉ số gốc',
+    });
+    expect(MeterReadingModel.findOne).toHaveBeenCalledWith({
+      contractId: maHopDong, readingType: 'BASELINE', period: 'BASELINE',
+    });
+    expect(MeterReadingModel.create).not.toHaveBeenCalled();
+  });
 });

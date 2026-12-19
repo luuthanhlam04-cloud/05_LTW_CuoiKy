@@ -79,6 +79,54 @@ function tinhKyThangTruoc(kyGhi: string): string {
     : `${kyGhi.slice(0, 4)}-${String(thang - 1).padStart(2, '0')}`;
 }
 
+function xacDinhMocChiSo(kyGhi: string, kyDau: string) {
+  if (kyGhi === kyDau) {
+    return { readingType: 'BASELINE' as const, period: 'BASELINE', missingReason: 'Hợp đồng chưa có chỉ số gốc' };
+  }
+
+  const kyTruoc = tinhKyThangTruoc(kyGhi);
+  return {
+    readingType: 'MONTHLY' as const,
+    period: kyTruoc,
+    missingReason: `Cần ghi chỉ số kỳ ${kyTruoc} trước khi ghi kỳ ${kyGhi}`,
+  };
+}
+
+export async function layMocChiSoTheoKy(maChuNha: string, kyGhi: string, thoiDiemGhi = new Date()) {
+  kiemTraKyGhiKhongTuongLai(kyGhi, thoiDiemGhi);
+  const cacMaPhong = await layMaPhongCuaChuNha(maChuNha);
+  if (!cacMaPhong.length) return [];
+
+  const cacHopDong = await ContractModel.find({
+    roomId: { $in: cacMaPhong }, ownerId: maChuNha, status: 'ACTIVE', startDate: { $lte: thoiDiemGhi },
+  }).select('_id roomId startDate').lean();
+  const cacMoc = cacHopDong
+    .map((hopDong) => ({ hopDong, kyDau: formatPeriodInVietnamTime(hopDong.startDate) }))
+    .filter(({ kyDau }) => kyDau <= kyGhi)
+    .map(({ hopDong, kyDau }) => ({ hopDong, moc: xacDinhMocChiSo(kyGhi, kyDau) }));
+  if (!cacMoc.length) return [];
+
+  const cacBanGhi = await MeterReadingModel.find({
+    contractId: { $in: cacMoc.map(({ hopDong }) => hopDong._id) },
+    period: { $in: [...new Set(cacMoc.map(({ moc }) => moc.period))] },
+  }).select('contractId period readingType electricityCurrent waterCurrent').lean();
+  const banGhiTheoMoc = new Map(cacBanGhi.map((banGhi) => [
+    `${banGhi.contractId}/${banGhi.period}/${banGhi.readingType}`, banGhi,
+  ]));
+
+  return cacMoc.map(({ hopDong, moc }) => {
+    const banGhi = banGhiTheoMoc.get(`${hopDong._id}/${moc.period}/${moc.readingType}`);
+    const thongTinMoc = { roomId: hopDong.roomId, contractId: hopDong._id, source: moc.readingType };
+    return banGhi
+      ? {
+        ...thongTinMoc,
+        electricityPrevious: banGhi.electricityCurrent,
+        waterPrevious: banGhi.waterCurrent,
+      }
+      : { ...thongTinMoc, missingReason: moc.missingReason };
+  });
+}
+
 // Ghi một kỳ tháng cho hợp đồng đang hoạt động của phòng thuộc chủ nhà đã xác thực.
 export async function ghiChiSoMotPhong(maChuNha: string, duLieu: DuLieuGhiChiSo, thoiDiemGhi = new Date()) {
   const {
@@ -140,17 +188,14 @@ export async function ghiChiSoMotPhong(maChuNha: string, duLieu: DuLieuGhiChiSo,
         throw new AppError(409, ERROR_CODES.METER_READING_DUPLICATE, 'Hợp đồng đã có chỉ số cho kỳ này');
       }
 
-      const laKyDau = kyGhi === kyDau;
-      const kyTruoc = laKyDau ? 'BASELINE' : tinhKyThangTruoc(kyGhi);
+      const { readingType, period, missingReason } = xacDinhMocChiSo(kyGhi, kyDau);
       const banGhiTruoc = await MeterReadingModel.findOne({
         contractId: maHopDong,
-        readingType: laKyDau ? 'BASELINE' : 'MONTHLY',
-        period: kyTruoc,
+        readingType,
+        period,
       }).select('electricityCurrent waterCurrent').session(session).lean();
       if (!banGhiTruoc) {
-        throw new AppError(409, ERROR_CODES.METER_PERIOD_MISSING, laKyDau
-          ? 'Hợp đồng chưa có chỉ số gốc'
-          : `Cần ghi chỉ số kỳ ${kyTruoc} trước khi ghi kỳ ${kyGhi}`);
+        throw new AppError(409, ERROR_CODES.METER_PERIOD_MISSING, missingReason);
       }
 
       const { electricityCurrent: chiSoDienTruoc, waterCurrent: chiSoNuocTruoc } = banGhiTruoc;
