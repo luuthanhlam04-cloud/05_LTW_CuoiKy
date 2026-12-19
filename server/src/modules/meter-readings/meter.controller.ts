@@ -10,6 +10,7 @@ import {
   kiemTraKyGhiKhongTuongLai,
   layChiTietChiSo,
   layLichSuChiSoPhong,
+  layMocChiSoTheoKy,
   lietKeChiSo,
 } from './meter.service';
 import {
@@ -18,6 +19,7 @@ import {
   type BoLocLichSuChiSo,
   type luocDoMaChiSo,
   type luocDoMaPhongChiSo,
+  type luocDoMocChiSoTheoKy,
   type luocDoTaoChiSoCongTo,
   type luocDoTaoNhieuChiSoCongTo,
 } from './meter.validation';
@@ -37,6 +39,12 @@ export async function danhSachChiSo(yeuCau: Request, phanHoi: Response) {
   const maChuNha = layMaChuNha(yeuCau);
   const boLoc = yeuCau.validated?.query as BoLocDanhSachChiSo;
   return sendSuccess(phanHoi, await lietKeChiSo(maChuNha, boLoc));
+}
+
+export async function mocChiSoTheoKy(yeuCau: Request, phanHoi: Response) {
+  const maChuNha = layMaChuNha(yeuCau);
+  const { period } = yeuCau.validated?.query as z.output<typeof luocDoMocChiSoTheoKy>;
+  return sendSuccess(phanHoi, { data: await layMocChiSoTheoKy(maChuNha, period) });
 }
 
 export async function chiTietChiSo(yeuCau: Request, phanHoi: Response) {

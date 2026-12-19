@@ -2,12 +2,13 @@ import { Router } from 'express';
 import { authenticate, authorize } from '../../middlewares/auth';
 import { validate } from '../../middlewares/validate';
 import { asyncHandler } from '../../utils/asyncHandler';
-import { chiTietChiSo, danhSachChiSo, ghiChiSoHangLoat, lichSuChiSoPhong, taoChiSoMotPhong } from './meter.controller';
+import { chiTietChiSo, danhSachChiSo, ghiChiSoHangLoat, lichSuChiSoPhong, mocChiSoTheoKy, taoChiSoMotPhong } from './meter.controller';
 import {
   luocDoDanhSachChiSo,
   luocDoLichSuChiSo,
   luocDoMaChiSo,
   luocDoMaPhongChiSo,
+  luocDoMocChiSoTheoKy,
   luocDoTaoChiSoCongTo,
   luocDoTaoNhieuChiSoCongTo,
 } from './meter.validation';
@@ -28,6 +29,14 @@ boDinhTuyenChiSo.get(
   authorize('OWNER'),
   validate({ params: luocDoMaPhongChiSo, query: luocDoLichSuChiSo }),
   asyncHandler(lichSuChiSoPhong),
+);
+
+boDinhTuyenChiSo.get(
+  '/previous',
+  authenticate,
+  authorize('OWNER'),
+  validate({ query: luocDoMocChiSoTheoKy }),
+  asyncHandler(mocChiSoTheoKy),
 );
 
 boDinhTuyenChiSo.get(

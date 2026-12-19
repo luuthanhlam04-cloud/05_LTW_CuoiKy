@@ -22,6 +22,7 @@ export const luocDoDongChiSoCongTo = z.strictObject({
 });
 
 export const luocDoTaoChiSoCongTo = luocDoDongChiSoCongTo.extend({ period: kyGhi });
+export const luocDoMocChiSoTheoKy = z.strictObject({ period: kyGhi });
 
 const soPhanTrang = z.string('Tham số phân trang phải là một giá trị')
   .regex(/^\d+$/, 'Tham số phân trang phải là số nguyên dương')

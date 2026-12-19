@@ -1,5 +1,7 @@
 import { z } from 'zod';
+import { apiClient } from '../../../services/apiClient';
 import { contractService } from '../../../services/contractService';
+import type { ApiSuccessResponse } from '../../../types/api';
 
 export interface DuLieuDongNhap {
   roomId: string;
@@ -8,6 +10,22 @@ export interface DuLieuDongNhap {
 }
 
 export const luocDoKyGhi = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Kỳ ghi phải có định dạng YYYY-MM');
+
+export type MocChiSo = {
+  roomId: string;
+  contractId: string;
+  source: 'BASELINE' | 'MONTHLY';
+} & (
+  | { electricityPrevious: number; waterPrevious: number }
+  | { missingReason: string }
+);
+
+export async function layMocChiSo(ky: string, signal: AbortSignal) {
+  const phanHoi = await apiClient.get<ApiSuccessResponse<MocChiSo[]>>('/meter-readings/previous', {
+    params: { period: ky }, signal,
+  });
+  return new Map(phanHoi.data.data.map((moc) => [moc.roomId, moc]));
+}
 
 // Giữ trường bỏ trống khác với chỉ số 0 trước khi chuyển sang kiểu số.
 function luocDoChiSo(tenChiSo: string) {
