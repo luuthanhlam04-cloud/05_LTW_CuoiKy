@@ -86,7 +86,15 @@ Các lệnh kiểm tra Frontend:
 npm run build     # Kiểm tra TypeScript (tsc -b) & build production
 ```
 
-## 4. Tài khoản Demo (sau khi chạy `npm run seed`)
+## 4. Link triển khai (Live Demo)
+
+- **Frontend (Vercel):** https://bai-tap-lon-ltw.vercel.app
+- **Backend API (Render):** https://bai-tap-lon-ltw-api.onrender.com/api/v1
+- **Health check:** https://bai-tap-lon-ltw-api.onrender.com/api/v1/health
+
+> Lưu ý: Backend chạy trên gói Free của Render nên có thể tự ngủ sau ~15 phút không sử dụng. Nếu request đầu tiên chậm (~30–50 giây), hãy mở đường dẫn Health check trước để server khởi động lại.
+
+## 5. Tài khoản Demo (sau khi chạy `npm run seed`)
 
 | Vai trò | Email | Mật khẩu |
 |---|---|---|
@@ -95,7 +103,7 @@ npm run build     # Kiểm tra TypeScript (tsc -b) & build production
 | Tenant | `tenant@example.com` | `Tenant@123456` |
 | Tenant 2 | `tenant2@example.com` | `Tenant@123456` |
 
-## 5. Quy tắc Git & Bảo vệ nhánh `main`
+## 6. Quy tắc Git & Bảo vệ nhánh `main`
 
 - Không push trực tiếp vào `main`. Mọi thay đổi bắt buộc tạo nhánh riêng và gửi Pull Request.
 - `.github/CODEOWNERS` chỉ định Tech Lead (`@luuthanhlam04-cloud`) duyệt mọi PR.
