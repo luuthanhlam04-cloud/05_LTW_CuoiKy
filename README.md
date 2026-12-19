@@ -48,8 +48,7 @@ BAI_TAP_LON_LTW/
 │       ├── types/
 │       └── utils/           # AppError, errorCodes, apiResponse, asyncHandler, date, objectId
 └── docs/
-    ├── PROJECT_HANDBOOK_V1.1.1.md
-    └── AI_CONTEXT_V1.1.1.md
+    └── PROJECT_HANDBOOK_V1.1.1.md
 ```
 
 ## 3. Hướng dẫn cài đặt & chạy local
@@ -100,4 +99,4 @@ npm run build     # Kiểm tra TypeScript (tsc -b) & build production
 
 - Không push trực tiếp vào `main`. Mọi thay đổi bắt buộc tạo nhánh riêng và gửi Pull Request.
 - `.github/CODEOWNERS` chỉ định Tech Lead (`@luuthanhlam04-cloud`) duyệt mọi PR.
-- Xem chi tiết đặc tả nghiệp vụ và quy tắc phát triển tại `docs/PROJECT_HANDBOOK_V1.1.1.md` và `docs/AI_CONTEXT_V1.1.1.md`.
+- Xem chi tiết đặc tả nghiệp vụ và quy tắc phát triển tại `docs/PROJECT_HANDBOOK_V1.1.1.md`.
