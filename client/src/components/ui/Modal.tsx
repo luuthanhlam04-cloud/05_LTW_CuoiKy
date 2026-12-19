@@ -46,10 +46,10 @@ export function Modal({
       onClick={onClose}
     >
       <div
-        className={`w-full ${SIZE_CLASSES[size]} rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900`}
+        className={`w-full ${SIZE_CLASSES[size]} flex max-h-[90vh] flex-col rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-gray-200 px-5 py-3.5 dark:border-gray-800">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-gray-200 px-5 py-3.5 dark:border-gray-800">
           <div>
             <h2
               id="modal-title"
@@ -73,10 +73,10 @@ export function Modal({
           </button>
         </div>
 
-        <div className="px-5 py-4">{children}</div>
+        <div className="overflow-y-auto px-5 py-4">{children}</div>
 
         {footer && (
-          <div className="flex items-center justify-end gap-3 border-t border-gray-200 px-5 py-3.5 dark:border-gray-800">
+          <div className="flex shrink-0 items-center justify-end gap-3 border-t border-gray-200 px-5 py-3.5 dark:border-gray-800">
             {footer}
           </div>
         )}

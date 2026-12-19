@@ -71,6 +71,32 @@ export function PublicLayout() {
             )}
           </div>
         </div>
+        <nav
+          aria-label="Điều hướng công khai"
+          className="flex items-center gap-5 border-t border-gray-200 px-4 py-2 text-sm font-medium sm:hidden dark:border-gray-800"
+        >
+          <NavLink
+            to={ROUTES.HOME}
+            end
+            className={({ isActive }) =>
+              isActive
+                ? 'text-teal-700 dark:text-teal-400'
+                : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
+            }
+          >
+            Trang chủ
+          </NavLink>
+          <NavLink
+            to={ROUTES.PUBLIC_ROOMS}
+            className={({ isActive }) =>
+              isActive
+                ? 'text-teal-700 dark:text-teal-400'
+                : 'text-gray-600 hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
+            }
+          >
+            Tìm phòng trống
+          </NavLink>
+        </nav>
       </header>
 
       <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
