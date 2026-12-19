@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Printer } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Loading } from '../../components/common/Loading';
@@ -47,7 +47,7 @@ export function TenantInvoiceDetailPage() {
   if (invoiceDetailError || !selectedInvoice) {
     return (
       <div className="space-y-4">
-        <Link to={ROUTES.TENANT_INVOICES}>
+        <Link to={ROUTES.TENANT_INVOICES} className="inline-block print:hidden">
           <Button variant="ghost" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
             Quay lại danh sách hóa đơn
           </Button>
@@ -81,11 +81,22 @@ export function TenantInvoiceDetailPage() {
         title={`Chi tiết hóa đơn kỳ ${selectedInvoice.period}`}
         subtitle={`${room?.name ?? 'Phòng'}${prop ? ` — ${prop.name}` : ''}`}
         action={
-          <Link to={ROUTES.TENANT_INVOICES}>
-            <Button variant="secondary" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
-              Danh sách hóa đơn
+          <div className="flex flex-wrap items-center gap-2 print:hidden">
+            <Button
+              type="button"
+              variant="primary"
+              size="sm"
+              leftIcon={<Printer className="h-4 w-4" />}
+              onClick={() => window.print()}
+            >
+              In / Xuất PDF
             </Button>
-          </Link>
+            <Link to={ROUTES.TENANT_INVOICES}>
+              <Button variant="secondary" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+                Danh sách hóa đơn
+              </Button>
+            </Link>
+          </div>
         }
       />
 
@@ -97,7 +108,7 @@ export function TenantInvoiceDetailPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
+        <Card className="lg:col-span-2 print:break-inside-avoid">
           <CardHeader
             title="Chi tiết các khoản phí"
             subtitle="Số liệu chi tiết tại thời điểm phát hành hóa đơn"
@@ -112,7 +123,7 @@ export function TenantInvoiceDetailPage() {
             }
           />
           <CardBody className="space-y-5">
-            <div className="overflow-x-auto">
+            <div className="overflow-x-auto print:overflow-visible">
               <table className="min-w-full divide-y divide-slate-200 text-sm dark:divide-slate-800">
                 <thead>
                   <tr className="text-left text-xs uppercase text-slate-500 dark:text-slate-400">
@@ -181,7 +192,7 @@ export function TenantInvoiceDetailPage() {
         </Card>
 
         <div className="space-y-6">
-          <Card>
+          <Card className="print:break-inside-avoid">
             <CardHeader title="Thông tin chung" />
             <CardBody className="space-y-3 text-sm">
               <div className="flex justify-between">
@@ -200,7 +211,7 @@ export function TenantInvoiceDetailPage() {
           </Card>
 
           {selectedInvoice.status === 'PAID' && selectedInvoice.payment && (
-            <Card>
+            <Card className="print:break-inside-avoid">
               <CardHeader
                 title="Xác nhận thanh toán"
                 action={<CheckCircle2 className="h-5 w-5 text-emerald-600" />}
