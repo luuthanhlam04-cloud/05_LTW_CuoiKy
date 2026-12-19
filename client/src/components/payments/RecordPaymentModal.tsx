@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { CheckCircle2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -161,11 +160,7 @@ export function RecordPaymentModal({
           <Button type="button" variant="secondary" onClick={onClose}>
             Hủy
           </Button>
-          <Button
-            type="submit"
-            isLoading={isSubmitting}
-            leftIcon={<CheckCircle2 className="h-4 w-4" />}
-          >
+          <Button type="submit" isLoading={isSubmitting}>
             Xác nhận đã thu đủ
           </Button>
         </div>

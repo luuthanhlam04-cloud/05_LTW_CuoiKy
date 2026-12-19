@@ -45,12 +45,12 @@ export function Table<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+    <div className="overflow-x-auto rounded border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
       <table className="min-w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-800">
-        <thead className="bg-gray-100 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200">
+        <thead className="border-b border-gray-300 bg-gray-50 text-xs font-semibold text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
           <tr>
             {columns.map((col) => (
-              <th key={col.key} className={`px-3.5 py-2.5 ${col.className ?? ''}`}>
+              <th key={col.key} className={`px-3 py-2.5 ${col.className ?? ''}`}>
                 {col.header}
               </th>
             ))}
@@ -70,7 +70,7 @@ export function Table<T>({
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`whitespace-nowrap px-3.5 py-2.5 text-gray-700 dark:text-gray-200 ${col.className ?? ''}`}
+                  className={`whitespace-nowrap px-3 py-2.5 text-gray-800 dark:text-gray-200 ${col.className ?? ''}`}
                 >
                   {col.render(row)}
                 </td>

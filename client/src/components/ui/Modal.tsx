@@ -1,4 +1,3 @@
-import { X } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 
 export interface ModalProps {
@@ -46,19 +45,19 @@ export function Modal({
       onClick={onClose}
     >
       <div
-        className={`w-full ${SIZE_CLASSES[size]} flex max-h-[90vh] flex-col rounded-md border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900`}
+        className={`w-full ${SIZE_CLASSES[size]} flex max-h-[90vh] flex-col rounded border border-gray-200 bg-white shadow-lg dark:border-gray-800 dark:bg-gray-900`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-gray-200 px-5 py-3.5 dark:border-gray-800">
+        <div className="flex shrink-0 items-start justify-between gap-4 border-b border-gray-200 bg-gray-50/70 px-5 py-3 dark:border-gray-800 dark:bg-gray-800/40">
           <div>
             <h2
               id="modal-title"
-              className="text-lg font-semibold text-gray-900 dark:text-gray-100"
+              className="text-base font-semibold text-gray-900 dark:text-gray-100"
             >
               {title}
             </h2>
             {subtitle && (
-              <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-0.5 text-xs text-gray-500 dark:text-gray-400">
                 {subtitle}
               </p>
             )}
@@ -67,9 +66,9 @@ export function Modal({
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại"
-            className="rounded-md p-1.5 text-gray-400 transition hover:bg-gray-100 hover:text-gray-600 dark:hover:bg-gray-800 dark:hover:text-gray-200"
+            className="rounded px-2 py-0.5 text-lg leading-none text-gray-500 hover:bg-gray-200 hover:text-gray-900 dark:text-gray-400 dark:hover:bg-gray-700 dark:hover:text-gray-100"
           >
-            <X className="h-5 w-5" />
+            ×
           </button>
         </div>
 

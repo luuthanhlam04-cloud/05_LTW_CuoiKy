@@ -1,4 +1,3 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react';
 import type { PaginationMeta } from '../../types/api';
 import { Button } from '../ui/Button';
 
@@ -16,7 +15,7 @@ export function Pagination({ meta, onPageChange }: PaginationProps) {
 
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-sm text-gray-600 dark:text-gray-400">
-      <p>
+      <p className="tabular-nums">
         Hiển thị <span className="font-semibold text-gray-900 dark:text-gray-100">{start}</span>–
         <span className="font-semibold text-gray-900 dark:text-gray-100">{end}</span> trong tổng{' '}
         <span className="font-semibold text-gray-900 dark:text-gray-100">{total}</span> bản ghi
@@ -28,11 +27,10 @@ export function Pagination({ meta, onPageChange }: PaginationProps) {
           size="sm"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
-          leftIcon={<ChevronLeft className="h-4 w-4" />}
         >
           Trước
         </Button>
-        <span className="px-2 text-xs font-medium">
+        <span className="px-2 text-xs font-medium tabular-nums">
           Trang {page} / {Math.max(1, totalPages)}
         </span>
         <Button
@@ -40,7 +38,6 @@ export function Pagination({ meta, onPageChange }: PaginationProps) {
           size="sm"
           disabled={page >= totalPages}
           onClick={() => onPageChange(page + 1)}
-          rightIcon={<ChevronRight className="h-4 w-4" />}
         >
           Sau
         </Button>

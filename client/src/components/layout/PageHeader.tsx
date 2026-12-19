@@ -1,4 +1,3 @@
-import { ArrowLeft } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 
@@ -18,15 +17,14 @@ export function PageHeader({
   action,
 }: PageHeaderProps) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-4 dark:border-gray-800">
       <div className="space-y-1">
         {backTo && (
           <Link
             to={backTo}
-            className="mb-1 inline-flex items-center gap-1.5 text-xs font-medium text-gray-500 transition-colors hover:text-teal-700 dark:text-gray-400 dark:hover:text-teal-400"
+            className="mb-1 inline-block text-xs font-medium text-gray-500 hover:text-teal-700 dark:text-gray-400 dark:hover:text-teal-400"
           >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>{backLabel}</span>
+            ← {backLabel}
           </Link>
         )}
         <h1 className="text-xl font-semibold text-gray-900 sm:text-2xl dark:text-gray-100">
@@ -36,7 +34,7 @@ export function PageHeader({
           <p className="text-sm text-gray-500 dark:text-gray-400">{subtitle}</p>
         )}
       </div>
-      {action && <div className="flex items-center gap-2">{action}</div>}
+      {action && <div className="flex flex-wrap items-center gap-2">{action}</div>}
     </div>
   );
 }

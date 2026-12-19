@@ -1,16 +1,3 @@
-import {
-  Users,
-  UserRound,
-  Building2,
-  CreditCard,
-  DoorOpen,
-  FileSignature,
-  Gauge,
-  LayoutDashboard,
-  MessageSquare,
-  Receipt,
-  Wrench,
-} from 'lucide-react';
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import { Navbar } from '../components/layout/Navbar';
@@ -18,61 +5,24 @@ import { Sidebar, type SidebarNavItem } from '../components/layout/Sidebar';
 import { ROUTES } from '../constants/routes';
 
 const OWNER_NAV_ITEMS: SidebarNavItem[] = [
-  {
-    label: 'Tổng quan',
-    to: ROUTES.OWNER_DASHBOARD,
-    icon: <LayoutDashboard className="h-4 w-4" />,
-    end: true,
-  },
-  {
-    label: 'Nhà trọ',
-    to: ROUTES.OWNER_PROPERTIES,
-    icon: <Building2 className="h-4 w-4" />,
-  },
-  {
-    label: 'Phòng trọ',
-    to: ROUTES.OWNER_ROOMS,
-    icon: <DoorOpen className="h-4 w-4" />,
-  },
-  { label: 'Người thuê', to: ROUTES.OWNER_TENANTS, icon: <Users className="h-4 w-4" /> },
-  {
-    label: 'Hợp đồng',
-    to: ROUTES.OWNER_CONTRACTS,
-    icon: <FileSignature className="h-4 w-4" />,
-  },
-  {
-    label: 'Chỉ số điện nước',
-    to: ROUTES.OWNER_METERS,
-    icon: <Gauge className="h-4 w-4" />,
-  },
-  {
-    label: 'Hóa đơn',
-    to: ROUTES.OWNER_INVOICES,
-    icon: <Receipt className="h-4 w-4" />,
-  },
-  {
-    label: 'Thanh toán',
-    to: ROUTES.OWNER_PAYMENTS,
-    icon: <CreditCard className="h-4 w-4" />,
-  },
-  {
-    label: 'Bảo trì',
-    to: ROUTES.OWNER_MAINTENANCE,
-    icon: <Wrench className="h-4 w-4" />,
-  },
-  {
-    label: 'Liên hệ khách',
-    to: ROUTES.OWNER_CONTACTS,
-    icon: <MessageSquare className="h-4 w-4" />,
-  },
-  { label: 'Hồ sơ cá nhân', to: ROUTES.PROFILE, icon: <UserRound className="h-4 w-4" /> },
+  { label: 'Tổng quan', to: ROUTES.OWNER_DASHBOARD, end: true },
+  { label: 'Nhà trọ', to: ROUTES.OWNER_PROPERTIES },
+  { label: 'Phòng trọ', to: ROUTES.OWNER_ROOMS },
+  { label: 'Người thuê', to: ROUTES.OWNER_TENANTS },
+  { label: 'Hợp đồng', to: ROUTES.OWNER_CONTRACTS },
+  { label: 'Chỉ số điện nước', to: ROUTES.OWNER_METERS },
+  { label: 'Hóa đơn', to: ROUTES.OWNER_INVOICES },
+  { label: 'Thanh toán', to: ROUTES.OWNER_PAYMENTS },
+  { label: 'Bảo trì', to: ROUTES.OWNER_MAINTENANCE },
+  { label: 'Liên hệ khách', to: ROUTES.OWNER_CONTACTS },
+  { label: 'Hồ sơ cá nhân', to: ROUTES.PROFILE },
 ];
 
 export function OwnerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-100 dark:bg-gray-950">
+    <div className="flex min-h-screen bg-white dark:bg-gray-950">
       <Sidebar
         brandTitle="Nhà Trọ An Cư"
         brandSubtitle="Khu vực Chủ nhà"
