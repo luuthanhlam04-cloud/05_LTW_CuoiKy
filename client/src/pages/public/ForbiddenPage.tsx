@@ -1,4 +1,3 @@
-import { ShieldAlert } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Button } from '../../components/ui/Button';
 import { ROUTES } from '../../constants/routes';
@@ -15,8 +14,10 @@ export function ForbiddenPage() {
 
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-      <ShieldAlert className="h-8 w-8 text-rose-600 dark:text-rose-400" />
-      <h1 className="mt-4 text-xl font-semibold text-gray-900 dark:text-gray-100">
+      <p className="font-mono text-sm font-semibold text-rose-700 dark:text-rose-400">
+        403
+      </p>
+      <h1 className="mt-2 text-xl font-semibold text-gray-900 dark:text-gray-100">
         Bạn không có quyền truy cập khu vực này
       </h1>
       <p className="mt-2 max-w-sm text-sm leading-relaxed text-gray-500 dark:text-gray-400">

@@ -17,7 +17,7 @@ const TENANT_HIGHLIGHTS = [
 export function HomePage() {
   return (
     <div className="space-y-6">
-      <section className="rounded-md border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900">
+      <section className="border-b border-gray-200 pb-6 dark:border-gray-800">
         <h1 className="text-2xl font-semibold text-gray-900 sm:text-3xl dark:text-gray-100">
           Hệ thống quản lý nhà trọ
         </h1>
@@ -36,11 +36,11 @@ export function HomePage() {
       </section>
 
       <section className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-md border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+        <div className="rounded border border-gray-200 bg-gray-50/60 p-4 dark:border-gray-800 dark:bg-gray-900">
+          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
             Dành cho Chủ nhà
           </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700 dark:text-gray-300">
+          <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-gray-700 dark:text-gray-300">
             {OWNER_HIGHLIGHTS.map((item) => (
               <li key={item} className="leading-relaxed">
                 {item}
@@ -49,11 +49,11 @@ export function HomePage() {
           </ul>
         </div>
 
-        <div className="rounded-md border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-gray-900">
-          <h2 className="text-base font-semibold text-gray-900 dark:text-gray-100">
+        <div className="rounded border border-gray-200 bg-gray-50/60 p-4 dark:border-gray-800 dark:bg-gray-900">
+          <h2 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
             Dành cho Người thuê
           </h2>
-          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm text-gray-700 dark:text-gray-300">
+          <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-gray-700 dark:text-gray-300">
             {TENANT_HIGHLIGHTS.map((item) => (
               <li key={item} className="leading-relaxed">
                 {item}

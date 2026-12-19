@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { FileCheck2, Gauge } from 'lucide-react';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -286,17 +285,12 @@ export function ContractForm({
       )}
 
       <Card>
-        <CardHeader
-          title="Chỉ số điện nước bàn giao"
-          subtitle="Ghi nhận số đồng hồ thực tế khi bàn giao phòng làm mốc tính tiền tháng đầu tiên."
-          action={<Gauge className="h-5 w-5 text-zinc-400" />}
-        />
+        <CardHeader title="Chỉ số điện nước bàn giao" />
         <CardBody className="grid gap-5 md:grid-cols-2">
           <FormField
             label="Chỉ số điện bàn giao (kWh)"
             htmlFor="contract-electricityCurrent"
             required
-            helperText="Nhập đúng số đọc trên công tơ điện tại thời điểm bàn giao."
             error={errors.electricityCurrent?.message}
           >
             <Input
@@ -314,7 +308,6 @@ export function ContractForm({
             label="Chỉ số nước bàn giao (m³)"
             htmlFor="contract-waterCurrent"
             required
-            helperText="Nhập đúng số đọc trên đồng hồ nước tại thời điểm bàn giao."
             error={errors.waterCurrent?.message}
           >
             <Input
@@ -334,12 +327,8 @@ export function ContractForm({
         <Button variant="outline" onClick={onCancel} disabled={isSubmitting}>
           Hủy
         </Button>
-        <Button
-          type="submit"
-          isLoading={isSubmitting}
-          leftIcon={<FileCheck2 className="h-4 w-4" />}
-        >
-          Tạo hợp đồng & Bàn giao phòng
+        <Button type="submit" isLoading={isSubmitting}>
+          Tạo hợp đồng
         </Button>
       </div>
     </form>

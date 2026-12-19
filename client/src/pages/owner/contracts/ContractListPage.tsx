@@ -1,4 +1,3 @@
-import { FileCheck2, FileSignature, FileX2, Plus, RefreshCw } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Pagination } from '../../../components/common/Pagination';
@@ -106,20 +105,18 @@ export function ContractListPage() {
     <div className="space-y-6">
       <PageHeader
         title="Hợp đồng thuê phòng"
-        subtitle="Quản lý hợp đồng đang hiệu lực và tra cứu lịch sử thuê phòng."
         action={
           <>
             <Button
               variant="outline"
               size="sm"
-              leftIcon={<RefreshCw className="h-4 w-4" />}
               onClick={handleRefresh}
               isLoading={listStatus === 'loading'}
             >
               Làm mới
             </Button>
             <Button
-              leftIcon={<Plus className="h-4 w-4" />}
+              size="sm"
               onClick={() => navigate(ROUTES.OWNER_CONTRACTS_NEW)}
             >
               Tạo hợp đồng
@@ -128,24 +125,19 @@ export function ContractListPage() {
         }
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid gap-3 sm:grid-cols-3">
         <StatCard
           label="Tổng số hợp đồng"
           value={meta.total}
-          helper={`Trang ${meta.page} / ${Math.max(1, meta.totalPages)}`}
-          icon={<FileSignature className="h-4 w-4" />}
+          helper={`Trang ${meta.page}/${Math.max(1, meta.totalPages)}`}
         />
         <StatCard
           label="Đang hiệu lực (trang này)"
           value={activeInPage}
-          helper="Mỗi phòng tối đa 1 hợp đồng hiệu lực"
-          icon={<FileCheck2 className="h-4 w-4" />}
         />
         <StatCard
           label="Đã kết thúc (trang này)"
           value={endedInPage}
-          helper="Lưu trữ đầy đủ lịch sử thuê"
-          icon={<FileX2 className="h-4 w-4" />}
         />
       </div>
 

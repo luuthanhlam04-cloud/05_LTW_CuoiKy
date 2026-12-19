@@ -1,4 +1,3 @@
-import { ArrowLeft, CheckCircle2, Printer } from 'lucide-react';
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Loading } from '../../components/common/Loading';
@@ -48,7 +47,7 @@ export function TenantInvoiceDetailPage() {
     return (
       <div className="space-y-4">
         <Link to={ROUTES.TENANT_INVOICES} className="inline-block print:hidden">
-          <Button variant="ghost" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+          <Button variant="ghost" size="sm">
             Quay lại danh sách hóa đơn
           </Button>
         </Link>
@@ -86,13 +85,12 @@ export function TenantInvoiceDetailPage() {
               type="button"
               variant="primary"
               size="sm"
-              leftIcon={<Printer className="h-4 w-4" />}
               onClick={() => window.print()}
             >
               In / Xuất PDF
             </Button>
             <Link to={ROUTES.TENANT_INVOICES}>
-              <Button variant="secondary" size="sm" leftIcon={<ArrowLeft className="h-4 w-4" />}>
+              <Button variant="secondary" size="sm">
                 Danh sách hóa đơn
               </Button>
             </Link>
@@ -212,10 +210,7 @@ export function TenantInvoiceDetailPage() {
 
           {selectedInvoice.status === 'PAID' && selectedInvoice.payment && (
             <Card className="print:break-inside-avoid">
-              <CardHeader
-                title="Xác nhận thanh toán"
-                action={<CheckCircle2 className="h-5 w-5 text-emerald-600" />}
-              />
+              <CardHeader title="Xác nhận thanh toán" />
               <CardBody className="space-y-3 text-sm">
                 <div className="flex justify-between">
                   <span className="text-slate-500 dark:text-slate-400">Số tiền đã trả</span>

@@ -1,4 +1,3 @@
-import { Eye, FileX2 } from 'lucide-react';
 import { StatusLabel } from '../../../../components/common/StatusLabel';
 import { Table, type TableColumn } from '../../../../components/common/Table';
 import { Button } from '../../../../components/ui/Button';
@@ -102,12 +101,7 @@ export function ContractTable({
           className="flex items-center justify-end gap-1.5"
           onClick={(e) => e.stopPropagation()}
         >
-          <Button
-            variant="ghost"
-            size="sm"
-            leftIcon={<Eye className="h-3.5 w-3.5" />}
-            onClick={() => onViewDetail(contract)}
-          >
+          <Button variant="ghost" size="sm" onClick={() => onViewDetail(contract)}>
             Xem
           </Button>
           {contract.status === 'ACTIVE' && (
@@ -115,7 +109,6 @@ export function ContractTable({
               variant="outline"
               size="sm"
               className="border-rose-200 text-rose-700 hover:bg-rose-50 hover:text-rose-800 dark:border-rose-900/60 dark:text-rose-300 dark:hover:bg-rose-950/50"
-              leftIcon={<FileX2 className="h-3.5 w-3.5" />}
               onClick={() => onRequestEnd(contract)}
             >
               Kết thúc

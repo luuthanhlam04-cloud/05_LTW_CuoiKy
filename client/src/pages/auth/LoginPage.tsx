@@ -1,5 +1,4 @@
 import { zodResolver } from '@hookform/resolvers/zod';
-import { LogIn } from 'lucide-react';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { useNavigate } from 'react-router-dom';
@@ -57,8 +56,8 @@ export function LoginPage() {
     <div className="mx-auto max-w-md py-8">
       <Card>
         <CardHeader
-          title="Đăng nhập hệ thống"
-          subtitle="Sử dụng tài khoản Chủ nhà (Owner) hoặc Người thuê (Tenant)"
+          title="Đăng nhập"
+          subtitle="Dùng tài khoản chủ nhà hoặc người thuê."
         />
         <CardBody>
           <form onSubmit={handleSubmit(onSubmit)} className="space-y-4" noValidate>
@@ -94,12 +93,7 @@ export function LoginPage() {
               />
             </FormField>
 
-            <Button
-              type="submit"
-              className="w-full"
-              isLoading={isSubmitting}
-              leftIcon={<LogIn className="h-4 w-4" />}
-            >
+            <Button type="submit" className="w-full" isLoading={isSubmitting}>
               Đăng nhập
             </Button>
           </form>
