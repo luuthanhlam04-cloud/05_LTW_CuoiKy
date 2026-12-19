@@ -51,7 +51,7 @@ const MaintenanceCreatePage = lazy(() =>
   }))
 );
 
-// Contract Management — Tech Lead (Lâm)
+// Quản lý hợp đồng
 const ContractListPage = lazy(() =>
   import('../pages/owner/contracts/ContractListPage').then((m) => ({
     default: m.ContractListPage,
@@ -105,7 +105,7 @@ const PublicRoomDetailPage = lazy(() =>
   import('../pages/public/PublicRoomDetailPage').then((m) => ({ default: m.default }))
 );
 
-// Tenant Portal & Payment — Thành viên 5
+// Cổng người thuê và thanh toán
 const PaymentListPage = lazy(() =>
   import('../pages/owner/payments/PaymentListPage').then((m) => ({
     default: m.PaymentListPage,
@@ -132,7 +132,7 @@ const TenantInvoiceDetailPage = lazy(() =>
   }))
 );
 /**
- * Hệ thống định tuyến toàn dự án theo Project Handbook V1.1.1 §18:
+ * Hệ thống định tuyến toàn dự án:
  * - Nested routes với PublicLayout, OwnerLayout, TenantLayout + <Outlet />
  * - Dynamic routes (:id)
  * - Protected routes theo trạng thái đăng nhập, mustChangePassword và Role
@@ -152,7 +152,7 @@ export function AppRouter() {
     <BrowserRouter>
       <Suspense fallback={<Loading fullPage label="Đang tải trang..." />}>
         <Routes>
-          {/* 18.1 Public Routes */}
+          {/* Public Routes */}
           <Route element={<PublicLayout />}>
             <Route path={ROUTES.HOME} element={<HomePage />} />
             <Route
@@ -167,14 +167,14 @@ export function AppRouter() {
             <Route path={ROUTES.FORBIDDEN} element={<ForbiddenPage />} />
             <Route path={ROUTES.NOT_FOUND} element={<NotFoundPage />} />
 
-            {/* Route đổi mật khẩu bắt buộc cho Tenant lần đầu (Handbook §15.1) */}
+            {/* Route tài khoản và đổi mật khẩu lần đầu cho người thuê */}
             <Route element={<ProtectedRoute />}>
               <Route path={ROUTES.PROFILE} element={<ProfilePage />} />
               <Route path={ROUTES.CHANGE_PASSWORD} element={<ChangePasswordPage />} />
             </Route>
           </Route>
 
-          {/* 18.2 Owner Routes */}
+          {/* Owner Routes */}
           <Route element={<ProtectedRoute allowedRoles={['OWNER']} />}>
             <Route element={<OwnerLayout />}>
               <Route path={ROUTES.OWNER_TENANTS} element={<TenantListPage />} />
@@ -185,7 +185,7 @@ export function AppRouter() {
                 element={<DashboardPage />}
               />
 
-              {/* Property & Room (Thành viên 3) */}
+              {/* Nhà trọ & Phòng trọ */}
               <Route
                 path={ROUTES.OWNER_PROPERTIES}
                 element={<PropertyListPage />}
@@ -219,12 +219,12 @@ export function AppRouter() {
                 element={<RoomFormPage />}
               />
 
-              {/* Contract Management — Tech Lead (Lâm) FULL IMPLEMENTATION */}
+              {/* Hợp đồng */}
               <Route path={ROUTES.OWNER_CONTRACTS} element={<ContractListPage />} />
               <Route path={ROUTES.OWNER_CONTRACTS_NEW} element={<ContractCreatePage />} />
               <Route path={ROUTES.OWNER_CONTRACT_DETAIL} element={<ContractDetailPage />} />
 
-              {/* Meter & Billing (Thành viên 4) */}
+              {/* Chỉ số điện nước & Hóa đơn */}
               <Route
                 path={ROUTES.OWNER_METERS}
                 element={<MeterReadingPage />}
@@ -238,10 +238,10 @@ export function AppRouter() {
                 element={<InvoiceDetailPage />}
               />
 
-              {/* Payment (Thành viên 5) */}
+              {/* Thanh toán */}
               <Route path={ROUTES.OWNER_PAYMENTS} element={<PaymentListPage />} />
 
-              {/* Maintenance & Contacts (Thành viên 6 / 3) */}
+              {/* Bảo trì & Liên hệ */}
               <Route
                 path={ROUTES.OWNER_MAINTENANCE}
                 element={<MaintenanceManagementPage />}
@@ -253,7 +253,7 @@ export function AppRouter() {
             </Route>
           </Route>
 
-          {/* 18.3 Tenant Routes */}
+          {/* Tenant Routes */}
           <Route element={<ProtectedRoute allowedRoles={['TENANT']} />}>
             <Route element={<TenantLayout />}>
               <Route
