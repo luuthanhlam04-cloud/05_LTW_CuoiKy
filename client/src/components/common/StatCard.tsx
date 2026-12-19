@@ -11,19 +11,19 @@ export interface StatCardProps {
 
 export function StatCard({ label, value, helper, icon }: StatCardProps) {
   return (
-    <Card className="p-5">
-      <div className="flex items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <p className="text-xs font-medium text-zinc-500 dark:text-zinc-400">{label}</p>
-          <p className="text-2xl font-semibold tracking-tight text-zinc-900 tabular-nums dark:text-zinc-100">
+    <Card className="p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="space-y-1">
+          <p className="text-xs font-medium text-gray-500 dark:text-gray-400">{label}</p>
+          <p className="text-2xl font-semibold text-gray-900 tabular-nums dark:text-gray-100">
             {value}
           </p>
           {helper && (
-            <p className="text-xs text-zinc-500 dark:text-zinc-400">{helper}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-400">{helper}</p>
           )}
         </div>
         {icon && (
-          <div className="rounded-lg border border-stone-200/80 bg-stone-50 p-2 text-zinc-500 dark:border-zinc-800 dark:bg-zinc-800/60 dark:text-zinc-400">
+          <div className="shrink-0 text-gray-400 dark:text-gray-500">
             {icon}
           </div>
         )}

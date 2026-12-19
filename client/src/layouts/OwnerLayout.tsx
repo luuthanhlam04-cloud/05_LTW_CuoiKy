@@ -72,7 +72,7 @@ export function OwnerLayout() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#f7f7f5] dark:bg-[#0c0f14]">
+    <div className="flex min-h-screen bg-gray-100 dark:bg-gray-950">
       <Sidebar
         brandTitle="Nhà Trọ An Cư"
         brandSubtitle="Khu vực Chủ nhà"

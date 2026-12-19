@@ -44,7 +44,7 @@ export function ConfirmDialog({
         </>
       }
     >
-      <div className="space-y-4 text-sm text-slate-600 dark:text-slate-300">
+      <div className="space-y-4 text-sm text-gray-600 dark:text-gray-300">
         <div>{description}</div>
         {children}
       </div>

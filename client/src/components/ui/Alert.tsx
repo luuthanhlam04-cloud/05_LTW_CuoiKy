@@ -40,7 +40,7 @@ export function Alert({
   return (
     <div
       role={variant === 'danger' ? 'alert' : 'status'}
-      className={`flex items-start gap-3 rounded-xl border p-4 text-sm ${STYLES[variant]} ${className}`}
+      className={`flex items-start gap-3 rounded-md border p-3.5 text-sm ${STYLES[variant]} ${className}`}
     >
       <Icon className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
       <div className="flex-1 space-y-0.5">

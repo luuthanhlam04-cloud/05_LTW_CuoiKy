@@ -13,26 +13,24 @@ export function PublicLayout() {
     user?.role === 'OWNER' ? ROUTES.OWNER_DASHBOARD : ROUTES.TENANT_DASHBOARD;
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#f7f7f5] dark:bg-[#0c0f14]">
-      <header className="sticky top-0 z-30 border-b border-stone-200/80 bg-white/95 backdrop-blur-xs dark:border-zinc-800 dark:bg-zinc-900/95">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <Link to={ROUTES.HOME} className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-white">
-              <Building2 className="h-4 w-4" />
-            </div>
-            <span className="text-[15px] font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+    <div className="flex min-h-screen flex-col bg-gray-100 dark:bg-gray-950">
+      <header className="sticky top-0 z-30 border-b border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+        <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
+          <Link to={ROUTES.HOME} className="flex items-center gap-2">
+            <Building2 className="h-5 w-5 text-teal-700 dark:text-teal-400" />
+            <span className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">
               Nhà Trọ An Cư
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-7 text-sm font-medium sm:flex">
+          <nav className="hidden items-center gap-6 text-sm font-medium sm:flex">
             <NavLink
               to={ROUTES.HOME}
               end
               className={({ isActive }) =>
                 isActive
                   ? 'text-teal-700 dark:text-teal-400'
-                  : 'text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  : 'text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
               }
             >
               Trang chủ
@@ -42,7 +40,7 @@ export function PublicLayout() {
               className={({ isActive }) =>
                 isActive
                   ? 'text-teal-700 dark:text-teal-400'
-                  : 'text-zinc-600 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+                  : 'text-gray-600 transition-colors hover:text-gray-900 dark:text-gray-400 dark:hover:text-gray-100'
               }
             >
               Tìm phòng trống
@@ -54,7 +52,7 @@ export function PublicLayout() {
               type="button"
               onClick={toggleTheme}
               aria-label="Chuyển đổi giao diện"
-              className="rounded-lg p-2 text-zinc-500 transition-colors hover:bg-stone-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-100"
+              className="rounded-md p-2 text-gray-500 transition-colors hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-gray-800 dark:hover:text-gray-100"
             >
               {theme === 'light' ? (
                 <Moon className="h-4 w-4" />
@@ -75,14 +73,14 @@ export function PublicLayout() {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6 sm:py-10">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         <Outlet />
       </main>
 
-      <footer className="border-t border-stone-200/80 bg-white py-5 dark:border-zinc-800 dark:bg-zinc-900">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-zinc-500 sm:px-6 dark:text-zinc-400">
-          <span>Nhà Trọ An Cư — Quản lý phòng trọ, hợp đồng & hóa đơn hàng tháng</span>
-          <span>© 2026</span>
+      <footer className="border-t border-gray-200 bg-white py-4 dark:border-gray-800 dark:bg-gray-900">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 text-xs text-gray-500 sm:px-6 dark:text-gray-400">
+          <span>Hệ thống Quản lý Nhà trọ — Đồ án môn Lập trình Web</span>
+          <span>2026</span>
         </div>
       </footer>
     </div>

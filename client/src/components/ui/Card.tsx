@@ -8,7 +8,7 @@ export interface CardProps {
 export function Card({ children, className = '' }: CardProps) {
   return (
     <div
-      className={`rounded-xl border border-stone-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900 ${className}`}
+      className={`rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900 ${className}`}
     >
       {children}
     </div>
@@ -30,14 +30,14 @@ export function CardHeader({
 }: CardHeaderProps) {
   return (
     <div
-      className={`flex flex-wrap items-center justify-between gap-3 border-b border-stone-200/80 px-5 py-4 dark:border-zinc-800 ${className}`}
+      className={`flex flex-wrap items-center justify-between gap-3 border-b border-gray-200 px-4 py-3 dark:border-gray-800 ${className}`}
     >
       <div>
-        <h3 className="text-[15px] font-semibold text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-[15px] font-semibold text-gray-900 dark:text-gray-100">
           {title}
         </h3>
         {subtitle && (
-          <p className="mt-0.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+          <p className="mt-0.5 text-xs leading-relaxed text-gray-500 dark:text-gray-400">
             {subtitle}
           </p>
         )}
@@ -48,5 +48,5 @@ export function CardHeader({
 }
 
 export function CardBody({ children, className = '' }: CardProps) {
-  return <div className={`p-5 ${className}`}>{children}</div>;
+  return <div className={`p-4 ${className}`}>{children}</div>;
 }

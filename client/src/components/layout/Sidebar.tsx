@@ -25,17 +25,15 @@ export function Sidebar({
   onCloseMobile,
 }: SidebarProps) {
   const navContent = (
-    <div className="flex h-full flex-col bg-white dark:bg-zinc-900">
-      <div className="flex h-16 items-center justify-between border-b border-stone-200/80 px-5 dark:border-zinc-800">
+    <div className="flex h-full flex-col bg-white dark:bg-gray-900">
+      <div className="flex h-14 items-center justify-between border-b border-gray-200 px-4 dark:border-gray-800">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-teal-700 text-white">
-            <Building2 className="h-4 w-4" />
-          </div>
+          <Building2 className="h-5 w-5 shrink-0 text-teal-700 dark:text-teal-400" />
           <div className="leading-tight">
-            <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            <p className="text-sm font-semibold text-gray-900 dark:text-gray-100">
               {brandTitle}
             </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+            <p className="text-[11px] text-gray-500 dark:text-gray-400">
               {brandSubtitle}
             </p>
           </div>
@@ -44,7 +42,7 @@ export function Sidebar({
           type="button"
           onClick={onCloseMobile}
           aria-label="Đóng menu"
-          className="rounded-lg p-1.5 text-zinc-500 hover:bg-stone-100 lg:hidden dark:hover:bg-zinc-800"
+          className="rounded-md p-1.5 text-gray-500 hover:bg-gray-100 lg:hidden dark:hover:bg-gray-800"
         >
           <X className="h-5 w-5" />
         </button>
@@ -58,10 +56,10 @@ export function Sidebar({
             end={item.end}
             onClick={onCloseMobile}
             className={({ isActive }) =>
-              `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors duration-150 ${
+              `flex items-center gap-3 rounded-md border-l-2 px-3 py-2 text-sm font-medium transition-colors duration-150 ${
                 isActive
-                  ? 'bg-teal-50 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300'
-                  : 'text-zinc-600 hover:bg-stone-100/80 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100'
+                  ? 'border-teal-700 bg-teal-50 text-teal-800 dark:border-teal-400 dark:bg-teal-950/60 dark:text-teal-300'
+                  : 'border-transparent text-gray-700 hover:bg-gray-100 hover:text-gray-900 dark:text-gray-300 dark:hover:bg-gray-800 dark:hover:text-gray-100'
               }`
             }
           >
@@ -75,17 +73,17 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="hidden w-60 shrink-0 border-r border-stone-200/90 lg:block dark:border-zinc-800">
+      <aside className="hidden w-60 shrink-0 border-r border-gray-200 lg:block dark:border-gray-800">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
 
       {mobileOpen && (
         <div className="fixed inset-0 z-40 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-zinc-950/45"
+            className="fixed inset-0 bg-black/50"
             onClick={onCloseMobile}
           />
-          <aside className="relative z-10 w-64 max-w-[80vw] shadow-xl">
+          <aside className="relative z-10 w-64 max-w-[80vw] shadow-lg">
             {navContent}
           </aside>
         </div>

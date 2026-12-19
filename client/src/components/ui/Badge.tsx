@@ -11,35 +11,26 @@ export interface BadgeProps {
 
 const VARIANT_CLASSES: Record<BadgeVariant, string> = {
   neutral:
-    'bg-stone-100 text-zinc-600 ring-stone-200/90 dark:bg-zinc-800 dark:text-zinc-300 dark:ring-zinc-700',
+    'border-gray-200 bg-gray-100 text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300',
   success:
-    'bg-emerald-50 text-emerald-700 ring-emerald-200/80 dark:bg-emerald-950/50 dark:text-emerald-300 dark:ring-emerald-800/80',
+    'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',
   warning:
-    'bg-amber-50 text-amber-800 ring-amber-200/80 dark:bg-amber-950/50 dark:text-amber-300 dark:ring-amber-800/80',
+    'border-amber-200 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300',
   danger:
-    'bg-rose-50 text-rose-700 ring-rose-200/80 dark:bg-rose-950/50 dark:text-rose-300 dark:ring-rose-800/80',
-  info: 'bg-teal-50 text-teal-800 ring-teal-200/80 dark:bg-teal-950/50 dark:text-teal-300 dark:ring-teal-800/80',
-};
-
-const DOT_CLASSES: Record<BadgeVariant, string> = {
-  neutral: 'bg-zinc-400',
-  success: 'bg-emerald-500',
-  warning: 'bg-amber-500',
-  danger: 'bg-rose-500',
-  info: 'bg-teal-600',
+    'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-800 dark:bg-rose-950/50 dark:text-rose-300',
+  info: 'border-teal-200 bg-teal-50 text-teal-800 dark:border-teal-800 dark:bg-teal-950/50 dark:text-teal-300',
 };
 
 export function Badge({
   variant = 'neutral',
-  dot = false,
+  dot: _dot = false,
   children,
   className = '',
 }: BadgeProps) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`inline-flex items-center rounded border px-2 py-0.5 text-xs font-medium ${VARIANT_CLASSES[variant]} ${className}`}
     >
-      {dot && <span className={`h-1.5 w-1.5 rounded-full ${DOT_CLASSES[variant]}`} />}
       {children}
     </span>
   );

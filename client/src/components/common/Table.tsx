@@ -45,32 +45,32 @@ export function Table<T>({
   }
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-stone-200/90 bg-white dark:border-zinc-800 dark:bg-zinc-900">
-      <table className="min-w-full divide-y divide-stone-200/80 text-left text-sm dark:divide-zinc-800">
-        <thead className="bg-stone-50/90 text-xs font-medium uppercase tracking-wider text-zinc-500 dark:bg-zinc-800/50 dark:text-zinc-400">
+    <div className="overflow-x-auto rounded-md border border-gray-200 bg-white dark:border-gray-800 dark:bg-gray-900">
+      <table className="min-w-full divide-y divide-gray-200 text-left text-sm dark:divide-gray-800">
+        <thead className="bg-gray-100 text-xs font-semibold text-gray-700 dark:bg-gray-800 dark:text-gray-200">
           <tr>
             {columns.map((col) => (
-              <th key={col.key} className={`px-4 py-3 ${col.className ?? ''}`}>
+              <th key={col.key} className={`px-3.5 py-2.5 ${col.className ?? ''}`}>
                 {col.header}
               </th>
             ))}
           </tr>
         </thead>
-        <tbody className="divide-y divide-stone-200/70 dark:divide-zinc-800">
+        <tbody className="divide-y divide-gray-200 dark:divide-gray-800">
           {data.map((row) => (
             <tr
               key={rowKey(row)}
               onClick={onRowClick ? () => onRowClick(row) : undefined}
               className={`transition-colors duration-100 ${
                 onRowClick
-                  ? 'cursor-pointer hover:bg-stone-50/90 dark:hover:bg-zinc-800/50'
-                  : 'hover:bg-stone-50/60 dark:hover:bg-zinc-800/30'
+                  ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-800/60'
+                  : 'hover:bg-gray-50/70 dark:hover:bg-gray-800/30'
               }`}
             >
               {columns.map((col) => (
                 <td
                   key={col.key}
-                  className={`whitespace-nowrap px-4 py-3.5 text-zinc-700 dark:text-zinc-200 ${col.className ?? ''}`}
+                  className={`whitespace-nowrap px-3.5 py-2.5 text-gray-700 dark:text-gray-200 ${col.className ?? ''}`}
                 >
                   {col.render(row)}
                 </td>

@@ -15,11 +15,11 @@ export function Pagination({ meta, onPageChange }: PaginationProps) {
   const end = Math.min(page * limit, total);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-sm text-slate-600 dark:text-slate-400">
+    <div className="flex flex-wrap items-center justify-between gap-3 pt-4 text-sm text-gray-600 dark:text-gray-400">
       <p>
-        Hiển thị <span className="font-semibold text-slate-900 dark:text-slate-100">{start}</span>–
-        <span className="font-semibold text-slate-900 dark:text-slate-100">{end}</span> trong tổng{' '}
-        <span className="font-semibold text-slate-900 dark:text-slate-100">{total}</span> bản ghi
+        Hiển thị <span className="font-semibold text-gray-900 dark:text-gray-100">{start}</span>–
+        <span className="font-semibold text-gray-900 dark:text-gray-100">{end}</span> trong tổng{' '}
+        <span className="font-semibold text-gray-900 dark:text-gray-100">{total}</span> bản ghi
       </p>
 
       <div className="flex items-center gap-2">
