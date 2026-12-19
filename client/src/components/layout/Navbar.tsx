@@ -21,7 +21,7 @@ export function Navbar({ onOpenMobileMenu, title }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-6 dark:border-gray-800 dark:bg-gray-900">
+    <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-gray-200 bg-white px-4 lg:px-6 dark:border-gray-800 dark:bg-gray-900 print:hidden">
       <div className="flex items-center gap-3">
         {onOpenMobileMenu && (
           <button

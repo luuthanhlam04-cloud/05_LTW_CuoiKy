@@ -73,12 +73,12 @@ export function Sidebar({
 
   return (
     <>
-      <aside className="hidden w-60 shrink-0 border-r border-gray-200 lg:block dark:border-gray-800">
+      <aside className="hidden w-60 shrink-0 border-r border-gray-200 lg:block dark:border-gray-800 print:hidden">
         <div className="sticky top-0 h-screen">{navContent}</div>
       </aside>
 
       {mobileOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden">
+        <div className="fixed inset-0 z-40 flex lg:hidden print:hidden">
           <div
             className="fixed inset-0 bg-black/50"
             onClick={onCloseMobile}
