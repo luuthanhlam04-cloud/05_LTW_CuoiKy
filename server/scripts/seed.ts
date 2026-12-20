@@ -11,6 +11,13 @@ import { parseBusinessDate } from '../src/utils/date';
 
 const BCRYPT_ROUNDS = 10;
 
+const DEMO_ROOM_IMAGES = {
+  p101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787172/boarding-house/rooms/demo/p101.jpg',
+  p102: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787173/boarding-house/rooms/demo/p102.jpg',
+  p201: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787175/boarding-house/rooms/demo/p201.jpg',
+  hm101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787176/boarding-house/rooms/demo/hm101.jpg',
+} as const;
+
 async function upsertDemoUser(params: {
   email: string;
   fullName: string;
@@ -67,7 +74,7 @@ async function seed() {
   await connectDatabase(env.MONGODB_URI);
   console.log('[Seed] Connected to MongoDB');
 
-  // 1. Demo accounts (Handbook §56 — non-real demo data)
+  // 1. Demo accounts
   const owner = await upsertDemoUser({
     email: 'owner@example.com',
     fullName: 'Nguyễn Văn Chủ Trọ (Demo)',
@@ -113,9 +120,12 @@ async function seed() {
       name: 'Nhà trọ Bình An - Cơ sở 1',
       address: '123 Đường Cầu Giấy, Quận Cầu Giấy, Hà Nội',
       description: 'Khu nhà trọ an ninh, giờ giấc tự do, gần trường đại học.',
-      images: [],
+      images: [DEMO_ROOM_IMAGES.p101, DEMO_ROOM_IMAGES.p201],
       isActive: true,
     });
+  } else if (property.images.length === 0) {
+    property.images = [DEMO_ROOM_IMAGES.p101, DEMO_ROOM_IMAGES.p201];
+    await property.save();
   }
 
   let otherProperty = await PropertyModel.findOne({
@@ -128,9 +138,12 @@ async function seed() {
       name: 'Nhà trọ Hoàng Mai',
       address: '45 Đường Giải Phóng, Quận Hoàng Mai, Hà Nội',
       description: 'Cơ sở thuộc chủ nhà khác (dùng để kiểm thử phân quyền 403).',
-      images: [],
+      images: [DEMO_ROOM_IMAGES.hm101],
       isActive: true,
     });
+  } else if (otherProperty.images.length === 0) {
+    otherProperty.images = [DEMO_ROOM_IMAGES.hm101];
+    await otherProperty.save();
   }
 
   // 3. Demo rooms (luôn khởi tạo AVAILABLE trước, chỉ chuyển OCCUPIED khi có ACTIVE Contract)
@@ -143,13 +156,20 @@ async function seed() {
     waterUnitPrice: number;
     serviceFee: number;
     description: string;
+    images: string[];
   }) => {
     const existing = await RoomModel.findOne({
       propertyId: data.propertyId,
       name: data.name,
     });
-    if (existing) return existing;
-    return RoomModel.create({ ...data, status: 'AVAILABLE', images: [] });
+    if (existing) {
+      if (existing.images.length === 0 && data.images.length > 0) {
+        existing.images = data.images;
+        await existing.save();
+      }
+      return existing;
+    }
+    return RoomModel.create({ ...data, status: 'AVAILABLE' });
   };
 
   const roomP101 = await ensureRoom({
@@ -161,6 +181,7 @@ async function seed() {
     waterUnitPrice: 25000,
     serviceFee: 150000,
     description: 'Phòng tầng 1, có điều hòa, nóng lạnh, ban công thoáng.',
+    images: [DEMO_ROOM_IMAGES.p101],
   });
 
   const roomP102 = await ensureRoom({
@@ -173,6 +194,7 @@ async function seed() {
     serviceFee: 150000,
     description:
       'Phòng tầng 1, từng có hợp đồng cũ đã kết thúc, hiện sẵn sàng cho thuê lại.',
+    images: [DEMO_ROOM_IMAGES.p102],
   });
 
   await ensureRoom({
@@ -184,6 +206,7 @@ async function seed() {
     waterUnitPrice: 25000,
     serviceFee: 150000,
     description: 'Phòng tầng 2 rộng rãi, đầy đủ nội thất cơ bản.',
+    images: [DEMO_ROOM_IMAGES.p201],
   });
 
   await ensureRoom({
@@ -195,6 +218,7 @@ async function seed() {
     waterUnitPrice: 28000,
     serviceFee: 100000,
     description: 'Phòng thuộc Owner 2.',
+    images: [DEMO_ROOM_IMAGES.hm101],
   });
 
   // 4. Demo ACTIVE Contract + BASELINE for P101

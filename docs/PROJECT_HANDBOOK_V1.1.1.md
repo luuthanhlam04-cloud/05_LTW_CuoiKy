@@ -22,7 +22,7 @@ Hệ thống có 3 vai trò:
 ## 2. Kiến trúc và công nghệ
 
 - **Mô hình kiến trúc:** Client–Server, Backend tổ chức theo dạng Modular Monolith (chia theo module nghiệp vụ).
-- **Frontend (`client/`):** React, Vite, TypeScript, React Router, Tailwind CSS, Axios, Context API (Auth, Theme), Redux Toolkit, React Hook Form + Zod, Lucide React, Recharts.
+- **Frontend (`client/`):** React 19, Vite 8, TypeScript, React Router v7, Tailwind CSS v4, Axios, Context API (Auth, Theme), Redux Toolkit, React Hook Form + Zod, Recharts.
 - **Backend (`server/`):** Node.js, Express, TypeScript, Mongoose, Zod, JWT, bcrypt, Multer + `file-type`, Helmet, CORS, `express-rate-limit`.
 - **Cơ sở dữ liệu & lưu trữ:** MongoDB Atlas (hỗ trợ Transaction qua Replica Set), Cloudinary (lưu ảnh phòng trọ và ảnh bảo trì).
 - **Kiểm thử:** Vitest + Supertest (unit test, service test, API integration test).
@@ -32,7 +32,7 @@ Hệ thống có 3 vai trò:
 ## 3. Cấu trúc thư mục chính
 
 ```text
-BAI_TAP_LON_LTW/
+05_LTW_CuoiKy/
 ├── client/src/
 │   ├── components/      # ui, forms, common, layout dùng chung
 │   ├── constants/       # API URL, routes, mã lỗi

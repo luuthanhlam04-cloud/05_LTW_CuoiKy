@@ -21,7 +21,7 @@
 - [ ] Đã chạy app và test các luồng chính + trường hợp biên
 - [ ] Đã kiểm tra validation (Zod) và authorization (role + ownership) ở Backend
 - [ ] Không commit `.env`, credentials hoặc `node_modules`
-- [ ] Đã đọc và hiểu rõ toàn bộ code trong PR (kể cả code do AI hỗ trợ)
+- [ ] Đã đọc và hiểu rõ toàn bộ code trong PR
 
 ## Notes
 <!-- Các vấn đề cần người review (Tech Lead) chú ý -->
