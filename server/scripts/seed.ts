@@ -12,11 +12,15 @@ import { parseBusinessDate } from '../src/utils/date';
 const BCRYPT_ROUNDS = 10;
 
 const DEMO_ROOM_IMAGES = {
-  p101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787172/boarding-house/rooms/demo/p101.jpg',
-  p102: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787173/boarding-house/rooms/demo/p102.jpg',
-  p201: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787175/boarding-house/rooms/demo/p201.jpg',
-  hm101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797787176/boarding-house/rooms/demo/hm101.jpg',
+  p101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797788688/boarding-house/rooms/demo/p101.jpg',
+  p102: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797788689/boarding-house/rooms/demo/p102.jpg',
+  p201: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797788691/boarding-house/rooms/demo/p201.jpg',
+  hm101: 'https://res.cloudinary.com/auopxgvk/image/upload/v1797788692/boarding-house/rooms/demo/hm101.jpg',
 } as const;
+
+function isDefaultDemoImages(images: string[]) {
+  return images.length === 0 || images.every((url) => url.includes('/boarding-house/rooms/demo/'));
+}
 
 async function upsertDemoUser(params: {
   email: string;
@@ -123,7 +127,7 @@ async function seed() {
       images: [DEMO_ROOM_IMAGES.p101, DEMO_ROOM_IMAGES.p201],
       isActive: true,
     });
-  } else if (property.images.length === 0) {
+  } else if (isDefaultDemoImages(property.images)) {
     property.images = [DEMO_ROOM_IMAGES.p101, DEMO_ROOM_IMAGES.p201];
     await property.save();
   }
@@ -141,7 +145,7 @@ async function seed() {
       images: [DEMO_ROOM_IMAGES.hm101],
       isActive: true,
     });
-  } else if (otherProperty.images.length === 0) {
+  } else if (isDefaultDemoImages(otherProperty.images)) {
     otherProperty.images = [DEMO_ROOM_IMAGES.hm101];
     await otherProperty.save();
   }
@@ -163,7 +167,7 @@ async function seed() {
       name: data.name,
     });
     if (existing) {
-      if (existing.images.length === 0 && data.images.length > 0) {
+      if (isDefaultDemoImages(existing.images) && data.images.length > 0) {
         existing.images = data.images;
         await existing.save();
       }
