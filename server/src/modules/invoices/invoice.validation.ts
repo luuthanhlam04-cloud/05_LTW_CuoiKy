@@ -31,6 +31,7 @@ export const luocDoTaoHoaDon = luocDoYeuCauTaoHoaDon.transform(({ roomId, period
   roomId, period, dueDate,
 }));
 
+// Kiểm tra kích thước lô trước. Service kiểm tra từng mã phòng.
 export const luocDoTaoHoaDonHangLoat = luocDoYeuCauTaoHoaDon.omit({ roomId: true }).extend({
   roomIds: z.array(z.unknown(), 'Danh sách mã phòng phải là một mảng')
     .min(1, 'Danh sách mã phòng phải có ít nhất 1 dòng')
@@ -57,6 +58,7 @@ export const luocDoMaHoaDon = z.strictObject({
   id: z.string('Mã hóa đơn phải là chuỗi').refine(isValidObjectId, 'Mã hóa đơn không hợp lệ'),
 });
 
+// Kiểu dữ liệu sau bước kiểm tra và chuẩn hóa của Zod.
 export type DuLieuTaoHoaDon = z.output<typeof luocDoTaoHoaDon>;
 export type DuLieuTaoHoaDonHangLoat = z.output<typeof luocDoTaoHoaDonHangLoat>;
 export type BoLocHoaDon = z.output<typeof luocDoBoLocHoaDon>;

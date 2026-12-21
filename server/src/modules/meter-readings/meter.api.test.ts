@@ -22,6 +22,7 @@ function taoHopDong(ngayBatDau: string) {
   return { _id: new Types.ObjectId(), roomId: new Types.ObjectId(), startDate: parseBusinessDate(ngayBatDau) };
 }
 
+// Các hợp đồng mẫu bao phủ tháng đầu, tháng kế tiếp và trường hợp thiếu mốc.
 const hopDongMoi = taoHopDong('2026-01-15');
 const hopDongCu = taoHopDong('2025-12-01');
 const hopDongThieuGoc = taoHopDong('2026-01-01');

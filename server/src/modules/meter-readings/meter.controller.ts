@@ -24,10 +24,12 @@ import {
   type luocDoTaoNhieuChiSoCongTo,
 } from './meter.validation';
 
+// Kết quả từng dòng ghi chỉ số gồm mã bản ghi hoặc chi tiết lỗi.
 type KetQuaGhiChiSo =
   | { roomId: string; success: true; readingId: string }
   | { roomId: string | null; success: false; error: { code: ErrorCode; message: string } };
 
+// Lấy mã chủ nhà từ dữ liệu xác thực của yêu cầu.
 function layMaChuNha(yeuCau: Request) {
   if (!yeuCau.user?.sub) {
     throw new AppError(401, ERROR_CODES.AUTH_UNAUTHORIZED, 'Cần đăng nhập để truy cập chỉ số');
@@ -41,6 +43,7 @@ export async function danhSachChiSo(yeuCau: Request, phanHoi: Response) {
   return sendSuccess(phanHoi, await lietKeChiSo(maChuNha, boLoc));
 }
 
+// Trả chỉ số cũ hoặc lý do thiếu mốc theo kỳ đã chọn.
 export async function mocChiSoTheoKy(yeuCau: Request, phanHoi: Response) {
   const maChuNha = layMaChuNha(yeuCau);
   const { period } = yeuCau.validated?.query as z.output<typeof luocDoMocChiSoTheoKy>;

@@ -1,5 +1,6 @@
 import type { ApiErrorResponse, ApiSuccessResponse, PaginationMeta } from './api';
 
+// Bản ghi chỉ số gốc hoặc chỉ số tháng của một hợp đồng.
 export interface MeterReading {
   _id: string;
   roomId: string;
@@ -18,6 +19,7 @@ export interface MeterReading {
 
 export type TrangThaiHoaDon = 'UNPAID' | 'PAID';
 
+// Chỉ số, mức sử dụng, đơn giá và thành tiền điện hoặc nước.
 export interface KhoanTieuThu {
   previous: number;
   current: number;
@@ -26,6 +28,7 @@ export interface KhoanTieuThu {
   amount: number;
 }
 
+// Dữ liệu hóa đơn và các khoản tiền được lưu khi phát hành.
 export interface HoaDonPhatHanh {
   _id: string;
   roomId: string;
@@ -58,6 +61,7 @@ export interface DongGhiChiSo {
   waterCurrent: number;
 }
 
+// Các dòng ghi chỉ số dùng chung một kỳ.
 export interface DuLieuGhiChiSoHangLoat {
   period: string;
   readings: DongGhiChiSo[];
@@ -80,6 +84,7 @@ export interface BoLocHoaDon {
   status?: TrangThaiHoaDon;
 }
 
+// Thống kê toàn lô và mã yêu cầu nếu API cung cấp.
 export interface ThongKeHangLoat {
   total: number;
   succeeded: number;
@@ -95,6 +100,7 @@ export interface PhongPhatHanhHoaDon {
   tenantName?: string;
 }
 
+// Mã phòng có thể trống khi API không xác định được phòng của dòng lỗi.
 interface DongThatBai {
   roomId: string | null;
   success: false;

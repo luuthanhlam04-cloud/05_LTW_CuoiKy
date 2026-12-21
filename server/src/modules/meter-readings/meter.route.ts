@@ -31,6 +31,7 @@ boDinhTuyenChiSo.get(
   asyncHandler(lichSuChiSoPhong),
 );
 
+// Đặt đường dẫn tra mốc trước tuyến động /:id để tránh khớp nhầm.
 boDinhTuyenChiSo.get(
   '/previous',
   authenticate,

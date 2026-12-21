@@ -39,6 +39,7 @@ export function InvoiceListPage() {
   const trangThai = thamSoTrangThai === 'UNPAID' || thamSoTrangThai === 'PAID' ? thamSoTrangThai : undefined;
   const trangNhap = Number(thamSo.get('page'));
   const trang = Number.isSafeInteger(trangNhap) && trangNhap > 0 ? trangNhap : 1;
+  // Đổi khóa khi bộ lọc, trang hoặc lần tải thay đổi để ẩn kết quả cũ.
   const khoaYeuCau = `${ky ?? ''}:${trangThai ?? ''}:${trang}:${lanTai}`;
 
   useEffect(() => {
@@ -47,6 +48,7 @@ export function InvoiceListPage() {
     return () => { yeuCau.abort(); };
   }, [guiHanhDong, khoaYeuCau, ky, trang, trangThai]);
 
+  // Đồng bộ bộ lọc và số trang vào URL hiện tại.
   function doiTrang(trangMoi: number, kyMoi = ky ?? '', trangThaiMoi = trangThai ?? '') {
     const thamSoMoi = new URLSearchParams();
     if (kyMoi) thamSoMoi.set('period', kyMoi);

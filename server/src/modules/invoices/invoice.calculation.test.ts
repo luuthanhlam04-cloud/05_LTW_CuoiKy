@@ -5,6 +5,7 @@ const giaHopDong = { rentPrice: 0, electricityUnitPrice: 1_000, waterUnitPrice: 
 const chiSoGoc = { electricityPrevious: 100, electricityCurrent: 100, waterPrevious: 20, waterCurrent: 20 };
 
 describe('Tính tiền hóa đơn theo quy tắc half-up', () => {
+  // Kiểm tra tiền điện và nước ngay dưới, đúng và ngay trên mốc nửa đồng.
   it.each([
     { dienMoi: 100.00349, nuocMoi: 20.00349, mucTieuThu: 0.00349, thanhTien: 3 },
     { dienMoi: 100.0035, nuocMoi: 20.0035, mucTieuThu: 0.0035, thanhTien: 4 },

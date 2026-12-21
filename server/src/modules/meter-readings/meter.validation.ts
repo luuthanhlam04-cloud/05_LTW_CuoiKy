@@ -41,6 +41,7 @@ export const luocDoDanhSachChiSo = luocDoLichSuChiSo.extend({
 export const luocDoMaChiSo = z.strictObject({ id: objectIdSchema });
 export const luocDoMaPhongChiSo = z.strictObject({ roomId: luocDoDongChiSoCongTo.shape.roomId });
 
+// Bộ lọc đã chuẩn hóa số trang và giới hạn trước khi truy vấn.
 export type BoLocLichSuChiSo = z.output<typeof luocDoLichSuChiSo>;
 export type BoLocDanhSachChiSo = z.output<typeof luocDoDanhSachChiSo>;
 

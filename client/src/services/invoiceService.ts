@@ -43,6 +43,7 @@ export const meterService = {
 };
 
 export const invoiceService = {
+  // Đối chiếu chỉ số tháng với hợp đồng bao phủ kỳ để lập danh sách phòng.
   async layPhongPhatHanh(ky: string, signal: AbortSignal): Promise<PhongPhatHanhHoaDon[]> {
     const chiSoTheoHopDong = new Map<string, ChiSoTheoKy>();
     let tongTrangChiSo = 1;

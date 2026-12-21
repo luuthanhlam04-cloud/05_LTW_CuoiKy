@@ -2,6 +2,7 @@ import mongoose, { Schema, type Document, type Model } from 'mongoose';
 
 export type InvoiceStatus = 'UNPAID' | 'PAID';
 
+// Chi tiết khoản điện hoặc nước được lưu cùng hóa đơn.
 export interface IInvoiceUtilityLine {
   previous: number;
   current: number;
@@ -10,6 +11,7 @@ export interface IInvoiceUtilityLine {
   amount: number;
 }
 
+// Hóa đơn lưu số tiền đã chốt cùng các mã liên kết để tra cứu.
 export interface IInvoice extends Document {
   _id: mongoose.Types.ObjectId;
   roomId: mongoose.Types.ObjectId;

@@ -14,6 +14,7 @@ type DuLieuGhiChiSo = z.infer<typeof luocDoTaoChiSoCongTo>;
 
 const truongChiSo = '_id roomId contractId readingType period electricityPrevious electricityCurrent waterPrevious waterCurrent recordedAt';
 
+// Xác định phạm vi phòng qua danh sách nhà trọ của chủ nhà.
 async function layMaPhongCuaChuNha(maChuNha: string, maPhong?: string) {
   const cacMaNhaTro = await PropertyModel.distinct('_id', { ownerId: maChuNha });
   return RoomModel.distinct('_id', {
@@ -22,6 +23,7 @@ async function layMaPhongCuaChuNha(maChuNha: string, maPhong?: string) {
   });
 }
 
+// Dùng chung bộ lọc và phân trang cho danh sách và lịch sử theo phòng.
 async function truyVanDanhSachChiSo(
   cacMaPhong: mongoose.Types.ObjectId[],
   { page: trang, limit: gioiHan, period: ky }: BoLocLichSuChiSo,
@@ -79,6 +81,7 @@ function tinhKyThangTruoc(kyGhi: string): string {
     : `${kyGhi.slice(0, 4)}-${String(thang - 1).padStart(2, '0')}`;
 }
 
+// Tháng đầu dùng chỉ số gốc. Các tháng sau dùng kỳ liền trước.
 function xacDinhMocChiSo(kyGhi: string, kyDau: string) {
   if (kyGhi === kyDau) {
     return { readingType: 'BASELINE' as const, period: 'BASELINE', missingReason: 'Hợp đồng chưa có chỉ số gốc' };
@@ -106,6 +109,7 @@ export async function layMocChiSoTheoKy(maChuNha: string, kyGhi: string, thoiDie
     .map(({ hopDong, kyDau }) => ({ hopDong, moc: xacDinhMocChiSo(kyGhi, kyDau) }));
   if (!cacMoc.length) return [];
 
+  // Tra mốc theo lô rồi đối chiếu theo hợp đồng, kỳ và loại chỉ số.
   const cacBanGhi = await MeterReadingModel.find({
     contractId: { $in: cacMoc.map(({ hopDong }) => hopDong._id) },
     period: { $in: [...new Set(cacMoc.map(({ moc }) => moc.period))] },

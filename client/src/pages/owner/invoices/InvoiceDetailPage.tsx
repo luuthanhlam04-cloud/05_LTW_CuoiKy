@@ -16,6 +16,7 @@ import { InvoiceStatusBadge } from './InvoiceStatusBadge';
 const chuSo = ['không', 'một', 'hai', 'ba', 'bốn', 'năm', 'sáu', 'bảy', 'tám', 'chín'];
 const hangNhom = ['', 'nghìn', 'triệu'];
 
+// Đọc từng nhóm ba chữ số để ghép số tiền thành chữ.
 function docCacNhom(soTien: number, coHangTy = false): string {
   const cacNhom: string[] = [];
   for (let conLai = soTien, hang = 0; conLai > 0; conLai = Math.floor(conLai / 1000), hang++) {
@@ -58,6 +59,7 @@ function hienThiSoTrongBang(giaTri: string) {
   ));
 }
 
+// Dữ liệu hóa đơn kèm thông tin hiển thị trên phiếu in.
 type HoaDonIn = Invoice & {
   propertyName?: string | null;
   property?: { name?: string | null } | null;
@@ -199,6 +201,7 @@ export function InvoiceDetailPage() {
   const { hoaDonDangXem: hoaDon, taiChiTiet } = useAppSelector((trangThai) => trangThai.invoices);
   const [lanTai, datLanTai] = useState(0);
   const [khoaDaGui, datKhoaDaGui] = useState('');
+  // Gắn trạng thái tải với mã hóa đơn và lần tải hiện tại.
   const khoaYeuCau = `${maHoaDon ?? ''}:${lanTai}`;
 
   useEffect(() => {
@@ -209,6 +212,7 @@ export function InvoiceDetailPage() {
   }, [guiHanhDong, khoaYeuCau, maHoaDon]);
 
   const veDanhSach = `${ROUTES.OWNER_INVOICES}${truyVan}`;
+  // Giữ giao diện xem trên màn hình và chỉ hiện mẫu A4 khi in.
   const hienThiKhungHoaDon = (noiDung: ReactNode, hoaDonDeIn?: Invoice) => (
     <section className="hoa-don-in">
       <style>{`

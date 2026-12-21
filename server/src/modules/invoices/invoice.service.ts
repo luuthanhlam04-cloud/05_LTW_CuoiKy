@@ -20,7 +20,9 @@ import {
   type DuLieuTaoHoaDonHangLoat,
 } from './invoice.validation';
 
+// Thông tin xác thực dùng để giới hạn thao tác hóa đơn theo vai trò.
 type NguoiDungHoaDon = Pick<AuthenticatedUser, 'sub' | 'role'> | undefined;
+// Kết quả phát hành riêng cho từng phòng trong lô.
 type KetQuaTaoHoaDon =
   | { roomId: string; success: true; invoiceId: string }
   | { roomId: string | null; success: false; error: { code: ErrorCode; message: string } };
@@ -228,6 +230,7 @@ function themTinhTrangQuaHan<T extends { status: string; dueDate: Date }>(hoaDon
   return { ...hoaDon, isOverdue: hoaDon.status === 'UNPAID' && hoaDon.dueDate < dauNgay };
 }
 
+// Tra tên phòng và thông tin người thuê theo lô để tránh truy vấn từng hóa đơn.
 async function themThongTinHoaDonChuNha<T extends { roomId: unknown; tenantId: unknown }>(cacHoaDon: T[]) {
   if (!cacHoaDon.length) return [];
 

@@ -3,6 +3,7 @@ import { apiClient } from '../../../services/apiClient';
 import { contractService } from '../../../services/contractService';
 import type { ApiSuccessResponse } from '../../../types/api';
 
+// Giữ giá trị ô nhập dưới dạng chuỗi cho đến bước kiểm tra dữ liệu.
 export interface DuLieuDongNhap {
   roomId: string;
   electricityCurrent: string;
@@ -11,6 +12,7 @@ export interface DuLieuDongNhap {
 
 export const luocDoKyGhi = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'Kỳ ghi phải có định dạng YYYY-MM');
 
+// Mốc chỉ số từ API gồm cặp chỉ số cũ hoặc lý do thiếu mốc.
 export type MocChiSo = {
   roomId: string;
   contractId: string;
@@ -20,6 +22,7 @@ export type MocChiSo = {
   | { missingReason: string }
 );
 
+// Tra mốc theo kỳ và lập chỉ mục theo mã phòng để hiển thị từng dòng.
 export async function layMocChiSo(ky: string, signal: AbortSignal) {
   const phanHoi = await apiClient.get<ApiSuccessResponse<MocChiSo[]>>('/meter-readings/previous', {
     params: { period: ky }, signal,

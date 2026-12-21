@@ -41,6 +41,7 @@ function khop(banGhi: BanGhi, dieuKien: BanGhi) {
   return Object.entries(dieuKien).every(([truong, giaTri]) => banGhi[truong] === giaTri);
 }
 
+// Mô phỏng chuỗi truy vấn Mongoose để chạy router và service thật.
 function truyVan<T>(ketQua: T) {
   return {
     select: vi.fn().mockReturnThis(),
@@ -58,6 +59,7 @@ function mongDoiLoi(phanHoi: request.Response, status: number, code: string) {
 }
 
 describe('Billing API qua router và service thật', () => {
+  // Giữ bản ghi trong bộ nhớ để kiểm tra luồng ghi chỉ số rồi phát hành.
   let chiSo: BanGhi[];
   let hoaDon: BanGhi[];
 

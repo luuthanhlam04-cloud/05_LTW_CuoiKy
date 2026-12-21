@@ -23,6 +23,7 @@ type DanhSachPhong = { items: PhongPhatHanhHoaDon[]; error?: string };
 type DongThanhCong = Extract<KetQuaDongPhatHanhHoaDon, { success: true }>;
 type DongThatBai = Extract<KetQuaDongPhatHanhHoaDon, { success: false }>;
 
+// Giữ bộ lọc trên liên kết chi tiết và báo trang cha khi phát hành thành công.
 interface InvoiceGenerationFormProps {
   search: string;
   onClose: () => void;
@@ -38,11 +39,13 @@ export function InvoiceGenerationForm({ search, onClose, onIssued }: InvoiceGene
   const [daChon, datDaChon] = useState<string[]>([]);
   const [dangGui, datDangGui] = useState(false);
   const [loiGui, datLoiGui] = useState('');
+  // Thống kê lần gửi gần nhất và kết quả từng phòng trong kỳ đang chọn.
   const [thongKe, datThongKe] = useState<ThongKeHangLoat>();
   const [daPhatHanh, datDaPhatHanh] = useState<DongThanhCong[]>([]);
   const [cacDongLoi, datCacDongLoi] = useState<DongThatBai[]>([]);
   const dangGuiRef = useRef(false);
 
+  // Tải phòng theo kỳ và hủy yêu cầu cũ khi đổi kỳ hoặc đóng biểu mẫu.
   useEffect(() => {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(ky)) return;
     const controller = new AbortController();
@@ -59,6 +62,7 @@ export function InvoiceGenerationForm({ search, onClose, onIssued }: InvoiceGene
     return () => controller.abort();
   }, [ky, lanTai]);
 
+  // Xóa lựa chọn và kết quả phát hành của kỳ trước.
   function doiKy(kyMoi: string) {
     datKy(kyMoi);
     datDanhSach(undefined);
@@ -69,6 +73,7 @@ export function InvoiceGenerationForm({ search, onClose, onIssued }: InvoiceGene
     datCacDongLoi([]);
   }
 
+  // Chọn API theo số phòng và giữ lại phòng lỗi để có thể gửi lại.
   async function guiYeuCau(suKien: FormEvent<HTMLFormElement>) {
     suKien.preventDefault();
     if (dangGuiRef.current || !hanThanhToan || !daChon.length || daChon.length > GIOI_HAN_PHONG) return;

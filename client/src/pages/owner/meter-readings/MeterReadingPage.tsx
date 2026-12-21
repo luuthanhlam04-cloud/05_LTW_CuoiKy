@@ -14,6 +14,7 @@ import {
   layKyHienTai, layMocChiSo, layPhongCoHopDong, luocDoDongNhap, luocDoKyGhi, type DuLieuDongNhap, type MocChiSo,
 } from './meterReadingForm';
 
+// Mỗi dòng giữ dữ liệu nhập, lỗi kiểm tra và kết quả ghi từ API.
 interface DongNhapChiSo extends DuLieuDongNhap {
   maDong: number;
   loiNhap?: string;
@@ -25,6 +26,7 @@ type TrangThaiTaiPhong =
   | { trangThai: 'daTai'; cacPhong: SelectOption[] }
   | { trangThai: 'loi'; thongBao: string };
 
+// Gắn kết quả tra mốc với kỳ đã yêu cầu để tránh hiển thị nhầm kỳ.
 type KetQuaTaiMoc = { ky: string } & ({ cacMoc: Map<string, MocChiSo> } | { thongBao: string });
 
 const oNhap = 'block min-w-0 space-y-1.5 text-sm font-medium text-zinc-700 dark:text-zinc-200';
@@ -61,6 +63,7 @@ export function MeterReadingPage() {
     return () => { dangMoTrang = false; };
   }, [lanTai]);
 
+  // Tải chỉ số cũ theo kỳ hợp lệ và hủy yêu cầu khi kỳ thay đổi.
   useEffect(() => {
     if (!luocDoKyGhi.safeParse(kyGhi).success) return;
 
@@ -103,6 +106,7 @@ export function MeterReadingPage() {
     datCacDong((danhSach) => [...danhSach, dongMoi]);
   }
 
+  // Bỏ lỗi và kết quả cũ của dòng sau khi người dùng sửa dữ liệu.
   function suaDong(maDong: number, truong: keyof DuLieuDongNhap, giaTri: string) {
     datCacDong((danhSach) => danhSach.map((dong) => dong.maDong === maDong
       ? { ...dong, [truong]: giaTri, loiNhap: undefined, ketQua: undefined }
@@ -214,6 +218,7 @@ export function MeterReadingPage() {
             )}
             {cacDong.length > 0 && (
               <ul className="divide-y divide-stone-200 border-y border-stone-200 dark:divide-zinc-800 dark:border-zinc-800" aria-label="Các dòng nhập chỉ số">
+                {/* Ghép chỉ số cũ theo phòng và hiển thị lý do khi thiếu mốc. */}
                 {cacDong.map((dong, viTri) => {
                   const daLuu = dong.ketQua?.success === true;
                   const thongBaoDong = dong.loiNhap ?? (dong.ketQua?.success === false ? dong.ketQua.error.message : undefined);

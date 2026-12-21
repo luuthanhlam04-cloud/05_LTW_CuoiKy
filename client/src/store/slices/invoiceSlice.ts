@@ -6,12 +6,14 @@ import { getApiErrorMessage } from '../../utils/format';
 
 type TrangThaiTai = 'idle' | 'loading' | 'succeeded' | 'failed';
 
+// Theo dõi trạng thái tải và mã yêu cầu để nhận đúng phản hồi.
 interface TrangThaiYeuCau {
   trangThai: TrangThaiTai;
   loi: string | null;
   maYeuCau: string | null;
 }
 
+// Lưu dữ liệu và trạng thái tải riêng cho danh sách và chi tiết.
 export interface TrangThaiHoaDonChuNha {
   danhSach: Invoice[];
   phanTrang: PaginationMeta | null;

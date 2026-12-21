@@ -28,6 +28,7 @@ const bangTien = {
   totalAmount: 1_303_500,
 };
 
+// Giả lập chuỗi truy vấn để kiểm tra nghiệp vụ phát hành với dữ liệu cố định.
 function truyVan<T>(ketQua: T) {
   return {
     select: vi.fn().mockReturnThis(),

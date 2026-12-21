@@ -15,6 +15,7 @@ const maHopDong = new mongoose.Types.ObjectId();
 const ngayGhi = parseBusinessDate('2026-03-01');
 const duLieu = { roomId: String(maPhong), period: '2026-02', electricityCurrent: 125, waterCurrent: 55 };
 
+// Giả lập chuỗi truy vấn trong giao dịch để kiểm tra quy tắc chọn mốc.
 function truyVan<T>(ketQua: T) {
   return {
     select: vi.fn().mockReturnThis(),
